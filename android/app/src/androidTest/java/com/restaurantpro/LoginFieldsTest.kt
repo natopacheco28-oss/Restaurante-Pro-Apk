@@ -44,4 +44,17 @@ class LoginFieldsTest {
         compose.onNodeWithText("Entrar a mi restaurante").performClick()
         compose.runOnIdle { assertEquals(Triple("jefe", "clave-recordada", false), submitted) }
     }
+    @Test fun anotherUserDoesNotInheritRememberedPin() {
+        var submitted: Triple<String, String, Boolean>? = null
+        compose.setContent { MaterialTheme { Column {
+            LoginFields("cocina", busy = false, load = {CredentialVault.Login("Luis", "4321")},
+                forget = {}, error = {}, submit = {u, p, r -> submitted = Triple(u, p, r)})
+        } } }
+        compose.waitUntil(5000) { compose.onAllNodesWithText("Luis").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("Usuario de cocina").performTextReplacement("Pablo")
+        compose.onNodeWithText("PIN de usuario").performTextInput("5678")
+        compose.onNodeWithText("Conectar e iniciar sesión").performClick()
+        compose.runOnIdle { assertEquals(Triple("Pablo", "5678", true), submitted) }
+    }
+
 }

@@ -193,6 +193,39 @@ class PosIntegrationTest {
             assertEquals(2, calls.get())
         } finally { server.stop(); store.save(previous) }
     } }
+    @Test fun sharedTabletAuthenticatesDifferentStaffAndRolesWithoutReconfiguringOrLosingPending() { runBlocking {
+        seed()
+        repo.saveStaff(admin, Staff(name="Bea", normalizedName="", role="mesero"), "5678")
+        val store = DeviceStore(context)
+        val previous = store.read()
+        val server = LocalServer(handler)
+        try {
+            server.start(15532)
+            val remote = RemoteClient(store, LanConnector { _, port -> Socket("127.0.0.1", port).apply {soTimeout = 10000} })
+            val config = DeviceConfig(mode="mesero", host="192.168.44.8", port=server.status.value.port, token="test-network", user="Ana")
+            remote.login(config, "1234")
+            assertEquals(1L, remote.userId)
+            val firstSession = remote.sessionToken
+            remote.logout()
+            val pending = JSONObject().put("host",config.host).put("port",config.port).put("user_id",1)
+                .put("request",JSONObject().put("action","new_comanda").put("operation_id","shared-tablet-pending")).toString()
+            remote.login(config.copy(user="Bea", pending=pending), "5678")
+            assertEquals(3L, remote.userId)
+            assertNotEquals(firstSession, remote.sessionToken)
+            assertEquals(pending, store.read().pending)
+            assertTrue(runCatching {remote.retryPending(store.read())}.isFailure)
+            assertEquals(pending, store.read().pending)
+            remote.logout()
+            remote.login(store.read().copy(mode="cocina", user="Luis"), "4321")
+            assertEquals(2L, remote.userId)
+            assertEquals("cocina", store.read().mode)
+            assertEquals(config.host, store.read().host)
+            assertEquals(config.port, store.read().port)
+            assertEquals(config.token, store.read().token)
+            assertEquals(pending, store.read().pending)
+            assertTrue(store.read().hasRemoteConnection)
+        } finally {server.stop(); store.save(previous)}
+    } }
     @Test fun slowLoginBeyondLegacyTimeoutStillAuthenticatesAndWrongPinClearsSession() { runBlocking {
         seed()
         val store = DeviceStore(context)

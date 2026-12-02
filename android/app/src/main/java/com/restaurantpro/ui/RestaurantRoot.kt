@@ -47,6 +47,7 @@ val destinations = listOf(
     val device by vm.device.collectAsStateWithLifecycle()
     val actor by vm.actor.collectAsStateWithLifecycle()
     val loaded by vm.loaded.collectAsStateWithLifecycle()
+    val deviceLoaded by vm.deviceLoaded.collectAsStateWithLifecycle()
     val busy by vm.busy.collectAsStateWithLifecycle()
     val notice by vm.notice.collectAsStateWithLifecycle()
     val ticket by vm.ticket.collectAsStateWithLifecycle()
@@ -64,7 +65,7 @@ val destinations = listOf(
         Scaffold(snackbarHost = { SnackbarHost(snackbar) }) { outer ->
             Box(Modifier.fillMaxSize().padding(outer)) {
                 when {
-                    !loaded -> CircularProgressIndicator(Modifier.align(Alignment.Center))
+                    !loaded || !deviceLoaded -> CircularProgressIndicator(Modifier.align(Alignment.Center))
                     device.mode != "principal" && actor == null -> RemoteLogin(vm, device)
                     device.mode == "principal" && data.settings == null -> SetupWizard(vm)
                     actor == null -> LocalLogin(vm, data.settings?.name ?: "Restaurant Pro")
@@ -171,7 +172,39 @@ val destinations = listOf(
         }
     }
 }
+/** Once configured, network settings are an explicit maintenance action, not a login step. */
 @Composable fun RemoteLogin(vm: PosViewModel, device: DeviceConfig) {
+    var editConnection by remember { mutableStateOf(false) }
+    if (device.hasRemoteConnection && !editConnection) {
+        RemoteSignIn(vm, device, changeConnection = {editConnection = true})
+    } else {
+        RemoteConnectionSetup(vm, device, backToLogin = if (device.hasRemoteConnection) ({editConnection = false}) else null)
+    }
+}
+
+@Composable fun RemoteSignIn(vm: PosViewModel, device: DeviceConfig, changeConnection: () -> Unit) {
+    var role by rememberSaveable(device.mode) { mutableStateOf(device.mode) }
+    val busy by vm.busy.collectAsStateWithLifecycle()
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(28.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        PageTitle("Iniciar sesión", "La conexión con la principal ya está guardada. Cada persona puede entrar con su propio usuario.")
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            FilterChip(selected = role == "mesero", enabled = !busy, onClick = {role = "mesero"}, label = {Text("Mesero")})
+            FilterChip(selected = role == "cocina", enabled = !busy, onClick = {role = "cocina"}, label = {Text("Cocina")})
+        }
+        val selectedRole = role
+        LoginFields(selectedRole, device.host, device.port, initialUser = "", busy = busy,
+            load = {vm.app.credentials.read(selectedRole, device.host, device.port)},
+            forget = {vm.app.credentials.forget(selectedRole, device.host, device.port)},
+            error = {vm.notice.value = it},
+            submit = {user, pin, remember -> vm.remoteLogin(device.copy(mode = selectedRole, user = user), pin, remember)},
+            submitLabel = "Iniciar sesión")
+        if (device.pending.isNotBlank()) Text("Hay un pedido pendiente de confirmar. Inicia sesión con el usuario que lo envió para conciliarlo; no lo envíes como uno nuevo.", color = MaterialTheme.colorScheme.error)
+        TextButton(enabled = !busy, onClick = changeConnection) {Text("Cambiar principal / conexión")}
+        AboutButton()
+    }
+}
+
+@Composable fun RemoteConnectionSetup(vm: PosViewModel, device: DeviceConfig, backToLogin: (() -> Unit)? = null) {
     var host by rememberSaveable(device.host) { mutableStateOf(device.host) }; var port by rememberSaveable(device.port) { mutableStateOf(device.port.toString()) }
     var token by remember(device.token) { mutableStateOf(device.token) }
     val busy by vm.busy.collectAsStateWithLifecycle()
@@ -210,6 +243,7 @@ val destinations = listOf(
             submit = {user, pin, remember -> vm.remoteLogin(device.copy(host=host.trim(),port=port.toIntOrNull()?:5510,token=token,user=user),pin,remember)})
         Text("Búsqueda automática mientras esta pantalla está abierta. Si hay varias principales, selecciona la de tu negocio. Si el router bloquea multicast, puedes introducir la IP manualmente.")
         Text("Red local sin TLS: utiliza Wi-Fi exclusivo del negocio, no la red de clientes.",color=MaterialTheme.colorScheme.error)
+        if (backToLogin != null) TextButton(enabled = !busy, onClick = backToLogin) {Text("Volver al inicio de sesión")}
         AboutButton()
         TextButton(onClick={vm.mode("principal")}) { Text("Usar como tableta principal") }
         TextButton(onClick={vm.mode(if(device.mode=="mesero") "cocina" else "mesero")}) { Text("Cambiar a ${if(device.mode=="mesero") "cocina" else "mesero"}") }

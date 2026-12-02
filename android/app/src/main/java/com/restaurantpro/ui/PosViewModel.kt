@@ -21,6 +21,7 @@ class PosViewModel(application: Application) : AndroidViewModel(application) {
     val repo = app.repo
     val snapshot = MutableStateFlow(Snapshot())
     val loaded = MutableStateFlow(false)
+    val deviceLoaded = MutableStateFlow(false)
     val actor = MutableStateFlow<Actor?>(null)
     val device = MutableStateFlow(DeviceConfig())
     val busy = MutableStateFlow(false)
@@ -53,7 +54,9 @@ class PosViewModel(application: Application) : AndroidViewModel(application) {
     }
     private var polling: Job? = null
     init {
-        viewModelScope.launch(Dispatchers.IO) { app.deviceStore.flow.collect { device.value = app.deviceStore.read() } }
+        viewModelScope.launch(Dispatchers.IO) {
+            app.deviceStore.flow.collect { device.value = app.deviceStore.read(); deviceLoaded.value = true }
+        }
         viewModelScope.launch(Dispatchers.IO) {
             repo.dao.events().collect {
                 try { snapshot.value = repo.snapshot(); loaded.value = true }

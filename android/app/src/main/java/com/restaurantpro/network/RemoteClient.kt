@@ -11,7 +11,11 @@ import org.json.JSONObject
 
 private val Context.devicePreferences by preferencesDataStore("device")
 data class DeviceConfig(val mode: String = "principal", val dark: Boolean = false, val host: String = "", val port: Int = 5510,
-                        val token: String = "", val user: String = "", val pending: String = "")
+                        val token: String = "", val user: String = "", val pending: String = "") {
+    // These values were already persisted only after a successful remote login.
+    // Deriving readiness also recognizes tablets configured by v1.0.2, without a reset.
+    val hasRemoteConnection: Boolean get() = host.isNotBlank() && port in 1024..65535 && user.isNotBlank()
+}
 class DeviceStore(private val context: Context) {
     val flow = context.devicePreferences.data
     suspend fun read(): DeviceConfig {

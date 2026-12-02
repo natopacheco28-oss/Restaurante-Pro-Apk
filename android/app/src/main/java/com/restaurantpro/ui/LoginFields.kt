@@ -15,7 +15,8 @@ import kotlinx.coroutines.CancellationException
 @Composable fun LoginFields(
     mode: String, host: String = "", port: Int = 5510, initialUser: String = "",
     busy: Boolean, load: suspend () -> CredentialVault.Login?, forget: suspend () -> Unit,
-    error: (String) -> Unit, submit: (String, String, Boolean) -> Unit
+    error: (String) -> Unit, submit: (String, String, Boolean) -> Unit,
+    submitLabel: String? = null
 ) {
     var user by remember(mode, host, port) { mutableStateOf(initialUser) }
     var password by remember(mode, host, port) { mutableStateOf("") }
@@ -30,7 +31,10 @@ import kotlinx.coroutines.CancellationException
         catch (_: Exception) { error("No se pudo leer el acceso recordado. Desmarca Recordar para olvidarlo y vuelve a ingresar."); rememberLogin = true }
         finally { loading = false }
     }
-    OutlinedTextField(user, {user = it}, enabled = !busy && !loading,
+    OutlinedTextField(user, {
+        if (user != it) password = "" // Never pair a different user with somebody else's remembered PIN.
+        user = it
+    }, enabled = !busy && !loading,
         label = { Text(if (mode == "principal") "Administrador" else "Usuario de $mode") }, modifier = Modifier.fillMaxWidth())
     key(mode, host, port) {
         PasswordField(password, {password = it}, if (mode == "principal") "Clave local" else "PIN de usuario",
@@ -54,6 +58,6 @@ import kotlinx.coroutines.CancellationException
     Text("Opcional: se guardan cifrados solo en este dispositivo después de un acceso válido. Quien use este equipo podrá entrar con ellos.", style = MaterialTheme.typography.bodySmall)
     Button(enabled = !busy && !loading && user.isNotBlank() && (mode != "principal" || password.isNotBlank()),
         onClick = { submit(user, password, rememberLogin) }, modifier = Modifier.fillMaxWidth()) {
-        Text(if (busy) "Conectando…" else if (mode == "principal") "Entrar a mi restaurante" else "Conectar e iniciar sesión")
+        Text(if (busy) "Conectando…" else submitLabel ?: if (mode == "principal") "Entrar a mi restaurante" else "Conectar e iniciar sesión")
     }
 }

@@ -136,7 +136,7 @@ import java.time.LocalDate
         Panel(Modifier.fillMaxWidth()){
             Text("Inventario",fontWeight=FontWeight.Bold)
             OutlinedButton(onClick={form(ActionForm("Reglas de almacén",listOf(FormField("negative","Permitir consumo por venta con stock negativo",s.allowNegativeStock.toString(),options=yesNo),FormField("expiry","Aviso de caducidad (días)",s.expiryWarningDays.toString()),FormField("stale","Sin movimiento (días)",s.staleDays.toString())),"Por defecto se bloquea una venta sin existencias. Activa stock negativo solo si aceptas esa política del sistema Windows."){v->require(v.v("expiry").toInt()>=0&&v.v("stale").toInt()>0);vm.repo.saveSettings(vm.requireActor(),s.copy(allowNegativeStock=v.v("negative").toBoolean(),expiryWarningDays=v.v("expiry").toInt(),staleDays=v.v("stale").toInt()))})}){Text("Stock y caducidades")}
-            OutlinedButton(onClick={form(ActionForm("Cambiar clave de administración",listOf(FormField("old","Clave actual",secret=true),FormField("new","Nueva clave",secret=true),FormField("confirm","Confirmar clave",secret=true)))){v->require(v.v("new")==v.v("confirm"));vm.repo.changePassword(vm.requireActor(),v.v("old"),v.v("new"));vm.app.protocol.revokeSessions()}}){Text("Cambiar clave")}
+            OutlinedButton(onClick={form(ActionForm("Cambiar clave de administración",listOf(FormField("old","Clave actual",secret=true),FormField("new","Nueva clave",secret=true),FormField("confirm","Confirmar clave",secret=true))){v->require(v.v("new")==v.v("confirm"));vm.repo.changePassword(vm.requireActor(),v.v("old"),v.v("new"));vm.app.protocol.revokeSessions()})}){Text("Cambiar clave")}
         }
     }
 }

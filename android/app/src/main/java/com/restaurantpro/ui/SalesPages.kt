@@ -134,6 +134,13 @@ fun money(value: Long, data: Snapshot) = (data.settings?.currency ?: "$") + Deci
     var customer by remember{mutableStateOf("")}; var table by remember{mutableStateOf("")}; var waiter by remember{mutableStateOf("")}; var note by remember{mutableStateOf("")}; var kitchen by remember{mutableStateOf(true)}
     val op=remember{UUID.randomUUID().toString()}
     val totals=runCatching{CheckoutMath.calculate(lines.map{PricedLine(it.price,it.quantity)},Decimal.money(discount),percent,data.settings?.taxBasisPoints?:0,Decimal.money(tip))}
+    val received=if(paid.isBlank()) null else runCatching{Decimal.money(paid)}.getOrNull()
+    val paymentError=when {
+        paid.isNotBlank() && received==null -> "Escribe un importe recibido válido."
+        received!=null && received<0 -> "El importe recibido no puede ser negativo."
+        method=="efectivo" && received!=null && totals.isSuccess && received<totals.getOrThrow().total -> "El efectivo recibido no cubre el total."
+        else -> null
+    }
     AlertDialog(onDismissRequest=close,title={Text("Cobrar pedido")},text={
         Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(10.dp)) {
             Choice("Pedido",order,listOf("mesa" to "Mesa","llevar" to "Para llevar","domicilio" to "A domicilio")){order=it}
@@ -148,12 +155,12 @@ fun money(value: Long, data: Snapshot) = (data.settings?.currency ?: "$") + Deci
             OutlinedTextField(note,{note=it},label={Text("Observaciones")})
             Row(verticalAlignment=Alignment.CenterVertically){Checkbox(kitchen,{kitchen=it});Text("Enviar a cocina al cobrar")}
             totals.getOrNull()?.let{ t -> Text("Subtotal ${money(t.subtotal,data)}\nImpuesto ${money(t.tax,data)}\nTOTAL ${money(t.total,data)}",fontWeight=FontWeight.Bold,fontSize=20.sp)
-                val received=runCatching{Decimal.money(paid)}.getOrNull()
                 if(received!=null&&method=="efectivo") Text("Cambio ${money((received-t.total).coerceAtLeast(0),data)}")
             } ?: Text(totals.exceptionOrNull()?.message?:"Importes inválidos",color=MaterialTheme.colorScheme.error)
         }
-    },confirmButton={Button(enabled=totals.isSuccess,onClick={
-        vm.checkout(CheckoutRequest(op,lines,order,method,Decimal.money(discount),percent,Decimal.money(tip),if(paid.isBlank())null else runCatching{Decimal.money(paid)}.getOrNull(),customer.toLongOrNull(),waiter,table,note,kitchen));close()
+            if(paymentError!=null) Text(paymentError,color=MaterialTheme.colorScheme.error)
+    },confirmButton={Button(enabled=totals.isSuccess&&paymentError==null,onClick={
+        vm.checkout(CheckoutRequest(op,lines,order,method,Decimal.money(discount),percent,Decimal.money(tip),received,customer.toLongOrNull(),waiter,table,note,kitchen));close()
     }){Text("Confirmar cobro")}},dismissButton={TextButton(onClick=close){Text("Volver")}})
 }
 

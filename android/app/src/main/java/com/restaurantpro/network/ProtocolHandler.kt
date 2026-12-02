@@ -144,7 +144,7 @@ class ProtocolHandler(private val repo: PosRepository, private val images: Image
             }
             "tables" -> return ok().put("tables", JSONArray(repo.dao.allDiningTable().filter { it.active }.sortedBy { it.name.lowercase() }.map(::tableJson)))
             "add_table", "set_table" -> {
-                val current = if (action == "set_table") repo.dao.allDiningTable().find { it.id == r.optLong("id") } ?: error("La mesa no existe.") else null
+                val current = if (action == "set_table") repo.dao.allDiningTable().find { it.id == r.optLong("id") } ?: kotlin.error("La mesa no existe.") else null
                 val table = DiningTable(id = current?.id ?: 0, name = r.optString("name").ifBlank { current?.name ?: "" },
                     seats = r.optInt("seats", current?.seats ?: 4).coerceAtLeast(1), active = if (r.has("active")) r.optBoolean("active", true) else current?.active ?: true,
                     createdAt = current?.createdAt ?: now())

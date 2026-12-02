@@ -66,6 +66,7 @@ import java.time.temporal.ChronoUnit
                 }}
                 "proveedores"->items(data.suppliers.filter{it.name.contains(search,true)||it.contact.contains(search,true)}){s->Panel{RecordRow(s.name,"${s.contact} · ${s.phone}\n${s.email}"){editSupplier(s)};Row{TextButton(onClick={editSupplier(s)}){Text("Editar")};TextButton(onClick={confirmDelete("supplier",s.id,s.name)}){Text("Eliminar")}}}}
                 "gastos"->items(data.expenses.filter{it.concept.contains(search,true)}.sortedByDescending{it.date}){e->Panel{RecordRow(e.concept,"${e.date} · ${e.category} · ${e.method}",money(e.amount,data)){editExpense(e)};Row{TextButton(onClick={editExpense(e)}){Text("Editar")};TextButton(onClick={confirmDelete("expense",e.id,e.concept)}){Text("Eliminar")}}}}
+                else -> Unit
             }
         }
     }
@@ -103,6 +104,7 @@ import java.time.temporal.ChronoUnit
                         val moves=data.movements.filter{it.ingredientId==ing.id};val anchor=moves.filter{it.type in setOf("salida","merma","venta")}.maxOfOrNull{it.createdAt}?:moves.minOfOrNull{it.createdAt}
                         anchor!=null&&ChronoUnit.DAYS.between(LocalDate.parse(anchor.take(10)),today)>=(data.settings?.staleDays?:30)
                     }}){ing->RecordRow(ing.name,"${Decimal.qty(ing.stock)} ${ing.unit} · Revisa promoción, especial del día o merma",money(Decimal.line(ing.cost,ing.stock),data))}
+                    else -> Unit
                 }
             }
         }

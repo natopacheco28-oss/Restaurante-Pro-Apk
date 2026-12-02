@@ -6,14 +6,14 @@ La compilación debug no es una release comercial firmada ni una certificación 
 ## 1. Descargar e instalar
 
 1. Abre el run de GitHub enlazado en [ESTADO.md](ESTADO.md).
-2. En **Artifacts**, descarga `RestaurantPro-Movil-v1.0.2-Pruebas` y extrae `RestaurantPro-Movil-v1.0.2-Pruebas.apk`.
+2. En **Artifacts**, descarga `RestaurantPro-Movil-v1.0.3-Pruebas` y extrae `RestaurantPro-Movil-v1.0.3-Pruebas.apk`.
 3. Copia la APK a una tableta/teléfono Android 8.0 o superior (API 26+).
-4. Autoriza temporalmente instalar desde la aplicación de archivos que utilices e instala. También puedes usar `adb install -r RestaurantPro-Movil-v1.0.2-Pruebas.apk` desde un equipo de desarrollo.
+4. Autoriza temporalmente instalar desde la aplicación de archivos que utilices e instala. También puedes usar `adb install -r RestaurantPro-Movil-v1.0.3-Pruebas.apk` desde un equipo de desarrollo.
 5. Revoca después el permiso de instalar aplicaciones desconocidas. No desinstales una instalación con datos que necesites conservar sin exportar antes su respaldo.
 
 La APK sin firma no se publica como instalador. Mantener una misma firma es necesario para actualizar conservando los datos. La APK `-Pruebas` utiliza firma de evaluación y no debe utilizarse para distribución comercial. **No desinstales si Android rechaza la actualización por firma diferente.** Consulta la [política de versiones y transición segura](VERSIONES_Y_ACTUALIZACIONES.md).
 
-Comprueba **Créditos y versión** en el acceso, asistente o barra superior: v1.0.2, «Creada por nathanael Pacheco» y «Contacto: 986 110 7921».
+Comprueba **Créditos y versión** en el acceso, asistente o barra superior: v1.0.3, «Creada por nathanael Pacheco» y «Contacto: 986 110 7921».
 
 ## 2. Configurar la principal sin Windows
 
@@ -36,13 +36,21 @@ Comprueba **Créditos y versión** en el acceso, asistente o barra superior: v1.
 
 Las APK antiguas requieren activar explícitamente **modo compatible**. Ese modo hereda debilidades de autenticación del contrato original; el token compartido no proporciona cifrado de transporte. Registrar binario/hash y versión de cada cliente y probar todas sus acciones contra ambos servidores antes de certificar compatibilidad.
 
-### Acceso y pantalla apagada (v1.0.2)
+### Inicio directo de sesión (v1.0.3)
+
+Después de completar la primera conexión, cerrar sesión y abrir desde un proceso nuevo: deben aparecer solo **Iniciar sesión**, los selectores **Mesero/Cocina**, usuario y PIN. No deben mostrarse IP, token ni búsqueda salvo al pulsar **Cambiar principal / conexión**. Probar otro mesero y otro usuario de cocina en la misma tableta. La principal debe seguir validando sus roles y PIN reales. No es entrada automática ni una asignación fija del equipo al primer usuario.
+
+Usar **Salir** antes de entregar una sesión abierta a otra persona. Sin Recordar los campos deben empezar vacíos; al cambiar el nombre se borra el PIN anterior, no la conexión. Un PIN incorrecto no debe regresar a la configuración. **Volver al inicio de sesión** cancela edición de red sin cambiar lo guardado.
+
+Consultar [Inicio directo y pruebas](INICIO_DIRECTO_PERSONAL.md).
+
+### Acceso y pantalla apagada (desde v1.0.2)
 
 - El PIN no se borra al pulsar Conectar ni ante un fallo; corrígelo si hace falta y reintenta.
 - **Recordar usuario y contraseña** es opcional para los tres roles. Se guarda cifrado después de autenticar; desmarcar elimina la copia persistente. No compartir un equipo que recuerde la clave del administrador.
 - En Red local de la principal confirma **Protección de reposo activa**. Permite notificaciones y revisa batería **Sin restricciones** en Android/fabricante. Puedes bloquear/apagar la pantalla, no es necesario mantenerla iluminada. Forzar cierre, detener el servicio o apagar el equipo sí interrumpe la red.
 - Prueba durante varios minutos y durante un turno con los equipos físicos. Solo se validó pantalla apagada breve en emulador, no la suspensión prolongada de tu modelo.
-- La APK v1.0.2 de evaluación tiene firma distinta de la v1.0.1 entregada: **no se puede instalar directamente encima de ese binario**. No desinstalar con datos para forzarla.
+- La APK v1.0.3 de evaluación tiene firma distinta de la v1.0.2 entregada: **no se puede instalar directamente encima de ese binario**. No desinstalar con datos para forzarla.
 - [Cambios, pruebas, configuración y límites](ACCESO_Y_REPOSO.md).
 
 ## 4. Respaldo y recuperación

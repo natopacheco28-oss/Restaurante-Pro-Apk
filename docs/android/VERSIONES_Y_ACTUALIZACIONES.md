@@ -2,9 +2,13 @@
 
 Fecha: 2026-12-02. Primera versión con esta política: **v1.0.1**, `versionCode=10001`.
 
-## Última evaluación v1.0.2
+## Última evaluación v1.0.3
 
-La versión actual es **v1.0.2 / 10002**. [Acceso, recordar credenciales, búsqueda automática y reposo](ACCESO_Y_REPOSO.md) documenta su descarga, validación y límites. La firma de su APK es distinta de la v1.0.1 distribuida: no se puede instalar directamente encima de aquel binario. Esta incompatibilidad no se corrige renombrando el archivo. La política siguiente se introdujo en v1.0.1 y conserva su evidencia histórica.
+La versión actual es **v1.0.3 / 10003**. [Inicio directo en tabletas de meseros y cocina](INICIO_DIRECTO_PERSONAL.md) documenta descarga, pruebas e incompatibilidad de la firma temporal con v1.0.2. La mejora del cliente no requiere reinstalar la principal v1.0.2.
+
+## Evaluación previa v1.0.2
+
+La evaluación anterior es **v1.0.2 / 10002**. [Acceso, recordar credenciales, búsqueda automática y reposo](ACCESO_Y_REPOSO.md) documenta su descarga, validación y límites. La firma de su APK es distinta de la v1.0.1 distribuida: no se puede instalar directamente encima de aquel binario. Esta incompatibilidad no se corrige renombrando el archivo. La política siguiente se introdujo en v1.0.1 y conserva su evidencia histórica.
 
 ## Nombre y créditos
 

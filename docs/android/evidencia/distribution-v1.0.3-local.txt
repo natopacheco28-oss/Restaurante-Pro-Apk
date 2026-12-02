@@ -1,0 +1,13 @@
+test_blank_fingerprint_does_not_enable_production (test_apk_distribution.DistributionTests.test_blank_fingerprint_does_not_enable_production) ... ok
+test_different_key_is_not_an_update (test_apk_distribution.DistributionTests.test_different_key_is_not_an_update) ... ok
+test_new_application_id_is_not_an_update (test_apk_distribution.DistributionTests.test_new_application_id_is_not_an_update) ... ok
+test_public_certificate_fingerprint_normalized (test_apk_distribution.DistributionTests.test_public_certificate_fingerprint_normalized) ... ok
+test_same_code_cannot_be_delivered_as_upgrade (test_apk_distribution.DistributionTests.test_same_code_cannot_be_delivered_as_upgrade) ... ok
+test_same_key_and_increasing_version_are_updatable (test_apk_distribution.DistributionTests.test_same_key_and_increasing_version_are_updatable) ... ok
+test_version_file (test_apk_distribution.DistributionTests.test_version_file) ... ok
+test_visible_version_must_increase (test_apk_distribution.DistributionTests.test_visible_version_must_increase) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK

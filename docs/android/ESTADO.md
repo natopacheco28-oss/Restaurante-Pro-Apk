@@ -2,7 +2,20 @@
 
 Actualizado: 2026-12-02. Implementación parcial; **no es entrega comercial completa**.
 
-## Entrega v1.0.2 — acceso y principal con pantalla apagada
+## Entrega v1.0.3 — inicio directo en tabletas compartidas
+
+[Descargar **RestaurantPro-Movil-v1.0.3-Pruebas**](https://github.com/natopacheco28-oss/Restaurante-Pro-Apk/actions/runs/46988609338/artifacts/15664655233); extraer `RestaurantPro-Movil-v1.0.3-Pruebas.apk`. Revisión `f07ebef`, código `10003`.
+
+- Después de configurar, el acceso de mesero/cocina muestra usuario/PIN y elección de rol, sin repetir IP/token/búsqueda. La configuración permanece detrás de **Cambiar principal / conexión**.
+- Distintos usuarios pueden autenticar en la misma tableta; el servidor sigue validando sus roles. Sin Recordar no se preselecciona al último usuario. Cambiar nombre borra el PIN de otro usuario; un error del mismo usuario no lo borra.
+- Reconoce preferencias existentes, no persiste sesiones y conserva los pedidos pendientes y su identidad original. Un proceso nuevo o Salir exige autenticar; no se fuerza cierre de sesión al minimizar con un borrador.
+- [CI completo aprobado](https://github.com/natopacheco28-oss/Restaurante-Pro-Apk/actions/runs/46988609338): **33 JVM + 8 Python**, **30 instrumentados aprobados, 0 fallos y 1 omitido intencional**; reemplazo de referencia reconstruida con misma firma también aprobado.
+- [Guía y evidencia v1.0.3](INICIO_DIRECTO_PERSONAL.md). El protocolo y la principal no cambian para esta mejora. No hace falta reinstalar la principal v1.0.2.
+- **Firma de evaluación distinta de v1.0.2:** no puede reemplazar directamente aquel instalador. Firma permanente aún pendiente; no desinstalar con datos o pedidos pendientes para forzar instalación.
+
+## Histórico: v1.0.2
+
+### v1.0.2 — acceso y principal con pantalla apagada
 
 [Descargar **RestaurantPro-Movil-v1.0.2-Pruebas**](https://github.com/natopacheco28-oss/Restaurante-Pro-Apk/actions/runs/46979690322/artifacts/15658716822); extraer `RestaurantPro-Movil-v1.0.2-Pruebas.apk`. Revisión `d2e9457`, código `10002`.
 
@@ -57,7 +70,7 @@ El esquema generado por KSP/Room contiene **22 tablas** y se conserva en `androi
 
 ## Descargar la compilación de prueba
 
-En [el run v1.0.2](https://github.com/natopacheco28-oss/Restaurante-Pro-Apk/actions/runs/46979690322), sección **Artifacts**, descarga `RestaurantPro-Movil-v1.0.2-Pruebas`, extrae `RestaurantPro-Movil-v1.0.2-Pruebas.apk` e instálala **solo en un equipo de evaluación**. GitHub puede pedir iniciar sesión. Tiene firma distinta de la APK v1.0.1 distribuida; no desinstales una app con datos para forzarla: consulta la guía de versiones y respalda primero.
+En [el run v1.0.3](https://github.com/natopacheco28-oss/Restaurante-Pro-Apk/actions/runs/46988609338), sección **Artifacts**, descarga `RestaurantPro-Movil-v1.0.3-Pruebas` y extrae `RestaurantPro-Movil-v1.0.3-Pruebas.apk`. GitHub puede pedir iniciar sesión. Es evaluación con firma distinta de las anteriores: no se puede instalar directamente encima de la v1.0.2 distribuida. Consulta la guía y no desinstales una app con datos/pendientes para forzarla.
 
 Los enlaces siguientes documentan compilaciones históricas; no son el instalador recomendado actual.
 

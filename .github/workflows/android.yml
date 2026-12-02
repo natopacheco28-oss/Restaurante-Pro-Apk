@@ -3,10 +3,10 @@ on:
   workflow_dispatch:
   push:
     branches: ['**']
-    paths: ['android/**', '.github/workflows/android.yml']
+    paths: ['android/**', '.github/workflows/android.yml', '.github/scripts/android-diagnostics.cjs']
     tags: ['android-v*']
   pull_request:
-    paths: ['android/**', '.github/workflows/android.yml']
+    paths: ['android/**', '.github/workflows/android.yml', '.github/scripts/android-diagnostics.cjs']
 permissions:
   contents: read
   checks: write
@@ -64,11 +64,7 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            const fs = require('fs');
-            const path = process.env.GITHUB_WORKSPACE + '/android-build.log';
-            const sdk = process.env.GITHUB_WORKSPACE + '/android-sdk.log';
-            const text = fs.existsSync(path) ? fs.readFileSync(path,'utf8').slice(-58000) : fs.existsSync(sdk) ? fs.readFileSync(sdk,'utf8').slice(-58000) : 'No se inició Gradle. Revisar los pasos de preparación.';
-            await github.rest.checks.create({owner: context.repo.owner, repo: context.repo.repo, head_sha: context.sha, name: 'Android build diagnostics', status: 'completed', conclusion: 'neutral', output: {title: 'Salida de Gradle (últimos 58 KB)', summary: 'Diagnóstico de compilación; no certifica éxito.', text: '```text\n' + text + '\n```'}});
+            await require(process.env.GITHUB_WORKSPACE + '/.github/scripts/android-diagnostics.cjs')({github, context, stage: 'build'});
       - name: APK debug instalable
         uses: actions/upload-artifact@v4
         with:

@@ -4,15 +4,15 @@ import android.app.*
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
-import android.net.ConnectivityManager
 import android.os.Build
 import android.os.IBinder
 import com.restaurantpro.MainActivity
 import com.restaurantpro.RestaurantApp
 import kotlinx.coroutines.*
-import java.net.Inet4Address
 
 class PosServerService : Service() {
+    private lateinit var advertisement: PrincipalAdvertisement
+    override fun onCreate() { super.onCreate(); advertisement = PrincipalAdvertisement(this) }
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     override fun onBind(intent: Intent?): IBinder? = null
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -33,15 +33,9 @@ class PosServerService : Service() {
             if (config == null) { stopSelf(); return@launch }
             runCatching { app.server.start(config.port) }.onFailure { stopSelf() }
             if (!app.server.status.value.running) stopSelf()
+            else advertisement.start(config.name, app.server.status.value.port)
         }
         return START_NOT_STICKY // no hidden restart after user stop/OS kill
     }
-    override fun onDestroy() { (application as RestaurantApp).server.stop(); scope.cancel(); super.onDestroy() }
-}
-
-fun localIps(context: Context): List<String> {
-    val cm = context.getSystemService(ConnectivityManager::class.java)
-    return cm.allNetworks.flatMap { network -> cm.getLinkProperties(network)?.linkAddresses.orEmpty() }
-        .map { it.address }.filterIsInstance<Inet4Address>().filterNot { it.isLoopbackAddress }
-        .mapNotNull { it.hostAddress }.distinct()
+    override fun onDestroy() { advertisement.stop(); (application as RestaurantApp).server.stop(); scope.cancel(); super.onDestroy() }
 }

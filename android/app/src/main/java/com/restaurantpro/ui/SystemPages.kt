@@ -17,7 +17,8 @@ import androidx.compose.ui.unit.sp
 import com.restaurantpro.core.Decimal
 import com.restaurantpro.data.*
 import com.restaurantpro.domain.*
-import com.restaurantpro.network.localIps
+import com.restaurantpro.network.LocalNetwork
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
@@ -77,16 +78,17 @@ import java.time.LocalDate
 
 @Composable fun NetworkPage(vm:PosViewModel,data:Snapshot,permissions:()->Unit,form:(ActionForm)->Unit){
     val status by vm.app.server.status.collectAsState();val settings=data.settings?:return
-    var ips by remember{mutableStateOf(localIps(vm.app))}
+    var addresses by remember{mutableStateOf(LocalNetwork(vm.app).addresses())}
+    LaunchedEffect(Unit) { while(true) { addresses=withContext(Dispatchers.IO){LocalNetwork(vm.app).addresses()};delay(3000) } }
     Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(14.dp)){
         PageTitle("Red local","Esta tableta es la autoridad de los datos")
         Panel(Modifier.fillMaxWidth()){
             Text(if(status.running)"SERVIDOR ACTIVO" else "SERVIDOR DETENIDO",color=if(status.running)MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.error,fontWeight=FontWeight.Bold)
-            Text(ips.joinToString("\n").ifBlank{"Sin dirección IPv4 de red local"},fontSize=28.sp,fontWeight=FontWeight.Bold)
+            Text(addresses.joinToString("\n"){"${it.label}: ${it.ip} /${it.prefix}"}.ifBlank{"Sin dirección Wi-Fi/Ethernet. Conecta la principal a la red del negocio."},fontSize=24.sp,fontWeight=FontWeight.Bold)
             Text("Puerto ${if(status.running)status.port else settings.port}",fontSize=24.sp)
             Text(status.message)
-            Text("Escribe IP y puerto en meseros/cocina. La principal debe permanecer encendida, preferentemente conectada a corriente. Android o el fabricante pueden restringir la red al suspenderse.")
-            Row(Modifier.horizontalScroll(rememberScrollState())){Button(onClick={permissions();vm.startServer()},enabled=!status.running){Text("Activar")};TextButton(onClick={vm.stopServer()},enabled=status.running){Text("Detener")};TextButton(onClick={ips=localIps(vm.app)}){Text("Actualizar IP")}}
+            Text("En meseros/cocina pulsa Buscar principal por Wi-Fi o escribe esta IP y el puerto mostrado. No uses la IP del router ni datos móviles. La principal debe permanecer encendida, preferentemente conectada a corriente. Android o el fabricante pueden restringir la red al suspenderse.")
+            Row(Modifier.horizontalScroll(rememberScrollState())){Button(onClick={permissions();vm.startServer()},enabled=!status.running){Text("Activar")};TextButton(onClick={vm.stopServer()},enabled=status.running){Text("Detener")};TextButton(onClick={addresses=LocalNetwork(vm.app).addresses()}){Text("Actualizar IP")}}
         }
         OutlinedButton(onClick={form(ActionForm("Configuración TCP",listOf(FormField("port","Puerto",settings.port.toString()),FormField("token","Token de red (mínimo 8)",settings.networkToken,secret=true),FormField("legacy","Permitir APK antiguas",settings.legacyEnabled.toString(),options=yesNo)),"Las APK antiguas no prueban identidad ni cifran tráfico. Usa una red privada exclusiva. Guardar detiene el servidor; actívalo de nuevo."){v->
             require(v.v("token").length>=8);vm.app.server.stop();vm.stopServer();vm.repo.saveSettings(vm.requireActor(),settings.copy(port=v.v("port").toInt(),networkToken=v.v("token"),legacyEnabled=v.v("legacy").toBoolean()))

@@ -147,6 +147,45 @@ class PosIntegrationTest {
             Socket("127.0.0.1",server.status.value.port).use{s->s.soTimeout=3000;s.getOutputStream().write("{}".toByteArray());s.shutdownOutput();assertFalse(JSONObject(WireLine.utf8(WireLine.read(s.getInputStream()))).getBoolean("ok"))}
         } finally {server.stop()}
     } }
+    @Test fun androidLanSocketConnectsUsingDetectedInterface() { runBlocking {
+        val lan = LocalNetwork(context)
+        val addresses = lan.addresses()
+        assertTrue("El emulador debe exponer una interfaz LAN Ethernet/Wi-Fi", addresses.isNotEmpty())
+        val server = LocalServer(handler)
+        try {
+            server.start(15520)
+            lan.connect(addresses.first().ip, server.status.value.port).use { socket ->
+                socket.getOutputStream().write("{\"action\":\"ping\",\"token\":\"test-network\"}\n".toByteArray())
+                val reply = JSONObject(WireLine.utf8(WireLine.read(socket.getInputStream())))
+                assertTrue(reply.getBoolean("ok"))
+                assertEquals("Restaurante Pro", reply.getString("app"))
+            }
+        } finally { server.stop() }
+    } }
+    @Test fun remoteLoginAndMenuUseTheLanConnector() { runBlocking {
+        seed()
+        val store = DeviceStore(context)
+        val previous = store.read()
+        val server = LocalServer(handler)
+        val calls = java.util.concurrent.atomic.AtomicInteger()
+        try {
+            server.start(15530)
+            val remote = RemoteClient(store, LanConnector { host, port ->
+                assertEquals("100.64.2.10", host)
+                assertEquals(server.status.value.port, port)
+                calls.incrementAndGet()
+                // Controlled transport fixture. Production uses LocalNetwork, never loopback.
+                Socket("127.0.0.1", port).apply { soTimeout = 3000 }
+            })
+            val config = DeviceConfig(mode="mesero", host="100.64.2.10", port=server.status.value.port, token="test-network", user="Ana")
+            remote.login(config, "1234")
+            assertTrue(remote.sessionToken.isNotBlank())
+            val reply = remote.request(config, JSONObject().put("action", "menu"))
+            assertTrue(reply.getBoolean("ok"))
+            assertEquals(1, reply.getJSONArray("products").length())
+            assertEquals(2, calls.get())
+        } finally { server.stop(); store.save(previous) }
+    } }
     @Test fun backupIncludesWalMediaSettingsAndRejectsWrongPassword() { runBlocking {
         seed(true);repo.openCash(admin,0);repo.checkout(admin,CheckoutRequest("backup-sale-1",listOf(CartLine(1,"Taco",10000)),customerId=1))
         val backup=BackupManager(context,repo,images);val bytes=backup.export(admin,"backup-password")

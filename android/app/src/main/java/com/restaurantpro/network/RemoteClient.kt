@@ -8,8 +8,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
-import java.net.InetSocketAddress
-import java.net.Socket
 
 private val Context.devicePreferences by preferencesDataStore("device")
 data class DeviceConfig(val mode: String = "principal", val dark: Boolean = false, val host: String = "", val port: Int = 5510,
@@ -29,7 +27,7 @@ class DeviceStore(private val context: Context) {
         p[stringPreferencesKey("pending")] = value.pending
     } }
 }
-class RemoteClient(private val store: DeviceStore) {
+class RemoteClient(private val store: DeviceStore, private val connector: LanConnector) {
     var sessionToken: String = ""
         private set
     var userId: Long = 0
@@ -44,17 +42,16 @@ class RemoteClient(private val store: DeviceStore) {
     }
     fun logout() { sessionToken = ""; userId = 0 }
     suspend fun request(config: DeviceConfig, payload: JSONObject, authenticated: Boolean = true): JSONObject = withContext(Dispatchers.IO) {
-        require(config.host.matches(Regex("[0-9]{1,3}(\\.[0-9]{1,3}){3}"))) { "Escribe la IPv4 de la tableta principal." }
-        val ip = java.net.InetAddress.getByName(config.host)
-        require(ip.isSiteLocalAddress || ip.isLinkLocalAddress || ip.isLoopbackAddress) { "Usa una dirección de red local." }
         val request = JSONObject(payload.toString()).put("token", config.token)
         if (authenticated) request.put("session_token", sessionToken).put("user_id", userId).put("role", config.mode)
         val bytes = (request.toString() + "\n").toByteArray()
         require(bytes.size <= WireLine.LIMIT)
-        Socket().use { socket ->
-            socket.connect(InetSocketAddress(ip, config.port), 5000); socket.soTimeout = 10000
+        connector.connect(config.host.trim(), config.port).use { socket ->
             socket.getOutputStream().write(bytes); socket.getOutputStream().flush()
-            val reply = JSONObject(WireLine.utf8(WireLine.read(socket.getInputStream())))
+            val reply = try { JSONObject(WireLine.utf8(WireLine.read(socket.getInputStream()))) }
+            catch (e: java.net.SocketTimeoutException) {
+                throw java.io.IOException("La principal no respondió a tiempo. Si enviaste un pedido, conserva el pendiente y reintenta con el mismo identificador; no lo envíes como uno nuevo.", e)
+            }
             if (reply.optBoolean("session_revoked")) logout()
             check(reply.optBoolean("ok")) { reply.optString("message", "El servidor rechazó la operación.") }
             reply

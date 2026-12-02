@@ -31,7 +31,26 @@ class PosViewModel(application: Application) : AndroidViewModel(application) {
     val remoteTables = MutableStateFlow<List<DiningTable>>(emptyList())
     val remoteOrders = MutableStateFlow(JSONArray())
     val connection = MutableStateFlow("Sin conexión")
-    val remote = RemoteClient(app.deviceStore)
+    val lan = LocalNetwork(app)
+    val discoveredPrincipals = MutableStateFlow<List<WifiDiscovery.Principal>>(emptyList())
+    val discovering = MutableStateFlow(false)
+    val discoveryMessage = MutableStateFlow("")
+    val remote = RemoteClient(app.deviceStore, lan)
+    fun discoverPrincipals() {
+        if (discovering.value) return
+        discovering.value = true
+        discoveredPrincipals.value = emptyList()
+        discoveryMessage.value = "Buscando principales por Wi-Fi (10 segundos)…"
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                val found = WifiDiscovery(app).search()
+                discoveredPrincipals.value = found
+                discoveryMessage.value = if (found.isEmpty()) "No se encontró una principal. Activa su servidor y verifica la misma red Wi-Fi. Si el router bloquea búsqueda multicast, escribe su IP y puerto manualmente." else "Selecciona tu principal. Después introduce token y usuario para autenticarte."
+            } catch (e: CancellationException) { throw e }
+            catch (e: Exception) { discoveryMessage.value = e.message ?: "Búsqueda no disponible. Usa IP y puerto manuales." }
+            finally { discovering.value = false }
+        }
+    }
     private var polling: Job? = null
     init {
         viewModelScope.launch(Dispatchers.IO) { app.deviceStore.flow.collect { device.value = app.deviceStore.read() } }

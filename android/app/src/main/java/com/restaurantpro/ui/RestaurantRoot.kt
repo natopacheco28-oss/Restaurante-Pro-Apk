@@ -173,6 +173,17 @@ val destinations = listOf(
     var token by remember(device.token) { mutableStateOf(device.token) }; var name by rememberSaveable(device.user) { mutableStateOf(device.user) }; var pin by remember { mutableStateOf("") }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(28.dp),verticalArrangement = Arrangement.spacedBy(14.dp)) {
         PageTitle("Conectar ${device.mode}","La tableta principal debe estar encendida en la misma red local.")
+        val searching by vm.discovering.collectAsStateWithLifecycle()
+        val found by vm.discoveredPrincipals.collectAsStateWithLifecycle()
+        val discoveryMessage by vm.discoveryMessage.collectAsStateWithLifecycle()
+        OutlinedButton(onClick={vm.discoverPrincipals()},enabled=!searching) { Text(if(searching) "Buscando…" else "Buscar principal por Wi-Fi") }
+        if(discoveryMessage.isNotBlank()) Text(discoveryMessage)
+        found.forEach { principal ->
+            OutlinedButton(onClick={host=principal.host;port=principal.port.toString()},modifier=Modifier.fillMaxWidth()) {
+                Text("${principal.name} · ${principal.host}:${principal.port}")
+            }
+        }
+        Text("Usa la IP Wi-Fi mostrada en Red local de la principal, no la IP de datos móviles ni la del router. No se necesita Internet.")
         OutlinedTextField(host,{host=it},label={Text("IP de la tableta principal")},modifier=Modifier.fillMaxWidth())
         OutlinedTextField(port,{port=it},label={Text("Puerto")},modifier=Modifier.fillMaxWidth())
         PasswordField(token,{token=it},"Token de red",modifier=Modifier.fillMaxWidth())

@@ -20,6 +20,7 @@ android {
         targetSdk = 35
         versionCode = releaseCode
         versionName = releaseName
+        testApplicationId = "com.restaurantpro.android.test"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     signingConfigs {

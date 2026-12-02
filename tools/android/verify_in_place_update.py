@@ -7,13 +7,26 @@ from apk_distribution import metadata, certificate, assert_upgrade
 
 
 def run(*args):
-    return subprocess.check_output(list(map(str, args)), text=True, stderr=subprocess.STDOUT)
+    result = subprocess.run(list(map(str, args)), text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    if result.returncode:
+        print(result.stdout, flush=True)
+        if args[0] == "adb":
+            logs = subprocess.run(["adb", "logcat", "-d", "-t", "100", "-s", "AndroidRuntime:E", "ActivityManager:W"], text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            print(logs.stdout, flush=True)
+        result.check_returncode()
+    return result.stdout
 
 
 def probe(action, version):
+    installed = run("adb", "shell", "pm", "list", "instrumentation")
+    print(installed, flush=True)
+    import re
+    components = re.findall(r"instrumentation:([^\s]+/com\.restaurantpro\.UpdateProbeInstrumentation)", installed)
+    if len(components) != 1:
+        raise RuntimeError("No se encontró el runner de actualización en la APK de tests instalada")
     output = run("adb", "shell", "am", "instrument", "-w", "-e", "action", action,
                  "-e", "expectedVersion", version,
-                 "com.restaurantpro.android.test/com.restaurantpro.UpdateProbeInstrumentation")
+                 components[0])
     print(output, flush=True)
     if f"UPDATE_PROBE_OK {action}" not in output or "INSTRUMENTATION_CODE: -1" not in output:
         raise RuntimeError(f"Falló la prueba de actualización: {action}")

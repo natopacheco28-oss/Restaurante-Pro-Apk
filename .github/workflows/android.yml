@@ -25,7 +25,24 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
       - name: SDK
-        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+        run: |
+          set -o pipefail
+          {
+            SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+            echo "SDK esperado: $SDK_ROOT"
+            MANAGER=$(find "$SDK_ROOT/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -1)
+            if [ -z "$MANAGER" ]; then
+              SDK_ROOT="$RUNNER_TEMP/android-sdk"
+              mkdir -p "$SDK_ROOT/cmdline-tools"
+              curl -fL --retry 3 https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o "$RUNNER_TEMP/android-tools.zip"
+              unzip -q "$RUNNER_TEMP/android-tools.zip" -d "$SDK_ROOT/cmdline-tools"
+              mv "$SDK_ROOT/cmdline-tools/cmdline-tools" "$SDK_ROOT/cmdline-tools/latest"
+              MANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+            fi
+            echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+            "$MANAGER" --sdk_root="$SDK_ROOT" --licenses < <(yes) > /dev/null
+            "$MANAGER" --sdk_root="$SDK_ROOT" 'platforms;android-35' 'build-tools;35.0.0'
+          } 2>&1 | tee "$GITHUB_WORKSPACE/android-sdk.log"
       - name: Preparar firma opcional desde Secrets
         env:
           KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -49,7 +66,8 @@ jobs:
           script: |
             const fs = require('fs');
             const path = process.env.GITHUB_WORKSPACE + '/android-build.log';
-            const text = fs.existsSync(path) ? fs.readFileSync(path,'utf8').slice(-58000) : 'No se inició Gradle. Revisar los pasos de preparación.';
+            const sdk = process.env.GITHUB_WORKSPACE + '/android-sdk.log';
+            const text = fs.existsSync(path) ? fs.readFileSync(path,'utf8').slice(-58000) : fs.existsSync(sdk) ? fs.readFileSync(sdk,'utf8').slice(-58000) : 'No se inició Gradle. Revisar los pasos de preparación.';
             await github.rest.checks.create({owner: context.repo.owner, repo: context.repo.repo, head_sha: context.sha, name: 'Android build diagnostics', status: 'completed', conclusion: 'neutral', output: {title: 'Salida de Gradle (últimos 58 KB)', summary: 'Diagnóstico de compilación; no certifica éxito.', text: '```text\n' + text + '\n```'}});
       - name: APK debug instalable
         uses: actions/upload-artifact@v4

@@ -1,0 +1,1 @@
+15 verificaciones de n?cleo Kotlin aprobadas (sin Android ni mocks).

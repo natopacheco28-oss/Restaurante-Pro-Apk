@@ -66,10 +66,20 @@ class WifiDiscovery(context: Context) {
     }
 }
 
+internal fun principalAnnouncement(name: String, listeningPort: Int): NsdServiceInfo {
+    require(listeningPort in 1024..65535)
+    return NsdServiceInfo().apply {
+        serviceName = "Restaurant Pro - ${name.take(15)}"
+        serviceType = WifiDiscovery.TYPE
+        port = listeningPort
+        setAttribute("protocol", "2")
+    }
+}
+
 class PrincipalAdvertisement(context: Context) {
     private val manager = context.getSystemService(NsdManager::class.java)
     private var registration: NsdManager.RegistrationListener? = null
-    @Synchronized fun start(name: String, port: Int) {
+    @Synchronized fun start(name: String, listeningPort: Int) {
         stop()
         val listener = object : NsdManager.RegistrationListener {
             override fun onServiceRegistered(info: NsdServiceInfo) = Unit
@@ -78,12 +88,7 @@ class PrincipalAdvertisement(context: Context) {
             override fun onUnregistrationFailed(info: NsdServiceInfo, code: Int) = Unit
         }
         registration = listener
-        val info = NsdServiceInfo().apply {
-            serviceName = "Restaurant Pro - ${name.take(15)}"
-            serviceType = WifiDiscovery.TYPE
-            setPort(port)
-            setAttribute("protocol", "2")
-        }
+        val info = principalAnnouncement(name, listeningPort)
         // NSD may be blocked by an OEM/router. Manual TCP must remain available.
         runCatching { manager.registerService(info, NsdManager.PROTOCOL_DNS_SD, listener) }
     }

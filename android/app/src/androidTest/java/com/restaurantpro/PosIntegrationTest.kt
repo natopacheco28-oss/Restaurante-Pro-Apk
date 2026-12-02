@@ -147,6 +147,13 @@ class PosIntegrationTest {
             Socket("127.0.0.1",server.status.value.port).use{s->s.soTimeout=3000;s.getOutputStream().write("{}".toByteArray());s.shutdownOutput();assertFalse(JSONObject(WireLine.utf8(WireLine.read(s.getInputStream()))).getBoolean("ok"))}
         } finally {server.stop()}
     } }
+    @Test fun discoveryAnnouncementUsesActualListeningPortWithoutCredentials() {
+        val info = principalAnnouncement("Restaurante de prueba", 5513)
+        assertEquals(5513, info.port)
+        assertEquals(WifiDiscovery.TYPE, info.serviceType)
+        assertTrue(info.serviceName.startsWith("Restaurant Pro - "))
+        assertEquals(setOf("protocol"), info.attributes.keys)
+    }
     @Test fun androidLanSocketConnectsUsingDetectedInterface() { runBlocking {
         val lan = LocalNetwork(context)
         val addresses = lan.addresses()

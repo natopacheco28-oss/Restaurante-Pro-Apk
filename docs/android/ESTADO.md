@@ -2,6 +2,11 @@
 
 Actualizado: 2026-12-02. Implementación parcial; **no es entrega comercial completa**.
 
+**Última APK `a99c903` — conexión Wi-Fi corregida:** distingue Wi-Fi/Ethernet de datos móviles/VPN, usa la red LAN aunque no tenga Internet y añade **Buscar principal por Wi-Fi**. [Descargar debug actualizado](https://github.com/natopacheco28-oss/Restaurante-Pro-Apk/actions/runs/46954631693/artifacts/15646751979). Build/lint, **33 tests JVM y 18 instrumentados en API 30 aprobados**. [Guía, causas y evidencia](RED_LOCAL_WIFI.md). No se ha probado en el router ni entre los equipos físicos del usuario.
+
+## Histórico de compilaciones anteriores
+
+
 **Nueva APK `bfcb8c5`:** botón de mostrar/ocultar en contraseñas, confirmación, PIN y tokens; icono del usuario incorporado. [Descargar debug actualizado](https://github.com/natopacheco28-oss/Restaurante-Pro-Apk/actions/runs/46939311189/artifacts/15638297440). Build/lint, 22 tests JVM y 15 instrumentados en API 30 aprobados. [Detalles y evidencia](ACTUALIZACION_CLAVES_ICONO.md). Los resultados históricos siguientes documentan la línea base anterior.
 
 ## Evidencia disponible

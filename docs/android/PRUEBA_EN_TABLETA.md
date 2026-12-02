@@ -28,7 +28,7 @@ No instales el release sin firma como si fuera debug. Mantener una misma firma e
 - Conecta los equipos a una red local confiable sin aislamiento entre clientes. No abras puertos del router hacia Internet.
 - En la principal, crea usuarios mesero y cocina con sus PIN en **Personal**.
 - En **Red local**, guarda un token compartido de al menos ocho caracteres y activa el servidor. Comprueba el estado y el puerto real: empieza en 5510 y puede usar un puerto alternativo si está ocupado.
-- Instala la misma APK en otro equipo, elige **mesero** o **cocina**, e introduce IPv4/puerto/token de la principal y las credenciales de su usuario. No uses `localhost`: sería el propio teléfono.
+- Instala la APK corregida en principal y clientes. En el otro equipo elige **mesero** o **cocina** y pulsa **Buscar principal por Wi-Fi**. Selecciona la principal e introduce token y credenciales. Si no aparece, introduce manualmente la IPv4 Wi-Fi/Ethernet y el puerto mostrados en Red local de la principal. No uses `localhost`, datos móviles ni la IP del router. Consulta [diagnóstico Wi-Fi y aislamiento del router](RED_LOCAL_WIFI.md).
 - El mesero envía una comanda; debe mostrarse confirmada solo después de la respuesta de la principal. Corta Wi-Fi durante el envío y comprueba el estado pendiente y la recuperación, sin crear un pedido nuevo para forzar confirmación.
 - En cocina, cambia el estado y verifica su propagación. No se ha realizado aún esta prueba en dos equipos físicos; el test de socket loopback no la sustituye.
 

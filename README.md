@@ -11,6 +11,7 @@ Aplicación Kotlin/Compose en [`android/`](android), con datos SQLite propios y 
 - [Estado verificable, pruebas y pendientes](docs/android/ESTADO.md).
 - [Guía de instalación y evaluación en tableta](docs/android/PRUEBA_EN_TABLETA.md).
 - [Actualización: botón de mostrar claves e icono del usuario](docs/android/ACTUALIZACION_CLAVES_ICONO.md).
+- [Corrección Wi-Fi, IP de la principal y búsqueda automática](docs/android/RED_LOCAL_WIFI.md).
 - [Matriz Windows → Android](docs/auditoria/MATRIZ_EQUIVALENCIA.md).
 - [Auditoría de la referencia Windows](docs/auditoria/AUDITORIA.md).
 - [Contrato de las 19 acciones TCP](docs/auditoria/CONTRATO_TCP.md).
@@ -32,7 +33,7 @@ cd android
 
 El debug se genera en `android/app/build/outputs/apk/debug/`. El release es **no firmado** si no se configuran los secrets descritos en la arquitectura. El workflow [Android - tests y APK](https://github.com/natopacheco28-oss/Restaurante-Pro-Apk/actions/workflows/android.yml) publica artefactos únicamente cuando existen; un workflow fallido no equivale a una APK.
 
-**Compilación de prueba disponible:** [descargar artefacto debug](https://github.com/natopacheco28-oss/Restaurante-Pro-Apk/actions/runs/46939311189/artifacts/15638297440). Ese run pasó build y emulador API 30. Extrae el ZIP y usa `app-debug.apk` solo para evaluación, no producción.
+**Compilación de prueba disponible:** [descargar artefacto debug](https://github.com/natopacheco28-oss/Restaurante-Pro-Apk/actions/runs/46954631693/artifacts/15646751979). Ese run pasó build y emulador API 30. Extrae el ZIP y usa `app-debug.apk` solo para evaluación, no producción.
 
 ## Alcance implementado, pendiente de aceptación
 

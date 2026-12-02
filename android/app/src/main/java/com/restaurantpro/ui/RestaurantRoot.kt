@@ -97,6 +97,7 @@ val destinations = listOf(
                                                 DropdownMenu(menu,{ menu = false }) { available.forEach { d -> DropdownMenuItem(text = { Text(d.title) }, onClick = { navigate(d.route); menu = false }) } } }
                                             Column(Modifier.weight(1f)) { Text(data.settings?.name ?: "Restaurant Pro",fontWeight = FontWeight.Bold)
                                                 Text(if (admin) "PREMIUM TABLET POS · Principal autónoma" else "${device.mode.uppercase()} · ${device.host}",fontSize = 11.sp,color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                                            AboutButton(compact = true)
                                             IconButton(onClick = { vm.theme(!device.dark) }) { Icon(if (device.dark) Icons.Outlined.LightMode else Icons.Outlined.DarkMode,"Cambiar tema") }
                                             TextButton(onClick = { vm.logout() }) { Text("Salir") }
                                         }
@@ -164,6 +165,7 @@ val destinations = listOf(
             PasswordField(password,{ password = it },"Clave local",modifier = Modifier.fillMaxWidth())
             Button(onClick = { vm.login(name,password); password = "" },modifier = Modifier.fillMaxWidth()) { Text("Entrar a mi restaurante") }
             Text("Sin computadora · Sin nube · Tus datos en esta tableta",style = MaterialTheme.typography.bodySmall)
+            AboutButton()
             Row { TextButton(onClick = { vm.mode("mesero") }) { Text("Modo mesero") }; TextButton(onClick = { vm.mode("cocina") }) { Text("Modo cocina") } }
         }
     }
@@ -191,6 +193,7 @@ val destinations = listOf(
         PasswordField(pin,{pin=it},"PIN de usuario",modifier=Modifier.fillMaxWidth())
         Button(onClick={ vm.remoteLogin(device.copy(host=host.trim(),port=port.toIntOrNull()?:5510,token=token,user=name),pin); pin="" }) { Text("Conectar e iniciar sesión") }
         Text("Red local sin TLS: utiliza Wi-Fi exclusivo del negocio, no la red de clientes. El PIN no se recuerda.",color=MaterialTheme.colorScheme.error)
+        AboutButton()
         TextButton(onClick={vm.mode("principal")}) { Text("Usar como tableta principal") }
         TextButton(onClick={vm.mode(if(device.mode=="mesero") "cocina" else "mesero")}) { Text("Cambiar a ${if(device.mode=="mesero") "cocina" else "mesero"}") }
     }
@@ -243,6 +246,7 @@ val destinations = listOf(
                     }
                 }) { Text(if(step<8) "Continuar" else "Crear mi restaurante") }
             }
+            AboutButton()
         }
     }
 }

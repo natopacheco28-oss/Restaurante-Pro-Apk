@@ -1,4 +1,16 @@
+import java.util.Properties
+
 plugins { id("com.android.application"); kotlin("android"); id("com.google.devtools.ksp") }
+val appVersion = Properties().apply { rootProject.file("version.properties").inputStream().use { load(it) } }
+val releaseName = appVersion.getProperty("versionName")
+val releaseCode = appVersion.getProperty("versionCode").toInt()
+require(releaseName.matches(Regex("[1-9][0-9]*\\.[0-9]+\\.[0-9]+")) && releaseCode > 1) { "Define una versión y un versionCode crecientes en version.properties" }
+val permanentSigning = !System.getenv("ANDROID_KEYSTORE_PATH").isNullOrBlank()
+if (permanentSigning) {
+    listOf("ANDROID_KEYSTORE_PASSWORD", "ANDROID_KEY_ALIAS", "ANDROID_KEY_PASSWORD").forEach {
+        require(!System.getenv(it).isNullOrBlank()) { "Falta la configuración de firma: $it" }
+    }
+}
 android {
     namespace = "com.restaurantpro"
     compileSdk = 35
@@ -6,12 +18,12 @@ android {
         applicationId = "com.restaurantpro.android"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = releaseCode
+        versionName = releaseName
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     signingConfigs {
-        if (System.getenv("ANDROID_KEYSTORE_PATH") != null) create("production") {
+        if (permanentSigning) create("production") {
             storeFile = file(System.getenv("ANDROID_KEYSTORE_PATH"))
             storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
             keyAlias = System.getenv("ANDROID_KEY_ALIAS")
@@ -24,7 +36,7 @@ android {
     } }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }
-    buildFeatures { compose = true }
+    buildFeatures { compose = true; buildConfig = true }
     composeOptions { kotlinCompilerExtensionVersion = "1.5.15" }
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
 }
@@ -56,4 +68,18 @@ dependencies {
     debugImplementation("androidx.compose.ui:ui-test-manifest")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")
+}
+
+// AGP keeps internal output names; only these named, verified files are distributed.
+tasks.register<Sync>("stageNamedApks") {
+    dependsOn("assembleDebug", "assembleRelease")
+    into(layout.buildDirectory.dir("distributions"))
+    from(layout.buildDirectory.dir("outputs/apk/debug")) {
+        include("*.apk")
+        rename { "RestaurantPro-Movil-v$releaseName-Pruebas.apk" }
+    }
+    from(layout.buildDirectory.dir("outputs/apk/release")) {
+        include("*.apk")
+        rename { "RestaurantPro-Movil-v$releaseName${if (permanentSigning) "" else "-SinFirmar"}.apk" }
+    }
 }

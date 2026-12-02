@@ -21,6 +21,10 @@ module.exports = async ({github, context, stage}) => {
   const xml = dirs.flatMap(d=>walk(path.join(root,d))).filter(p=>p.endsWith('.xml'));
   const text = xml.map(p=>`### ${path.relative(root,p)}\n\n\`\`\`xml\n${read(p)}\n\`\`\``).join('\n');
   await post(`Android ${stage} test evidence`, xml.length ? `${xml.length} archivos JUnit generados. Revisar tests/failures/errors/skipped; no contar archivos como pruebas.` : 'No se generaron XML de pruebas.', text || 'Sin resultados. La preparación o compilación puede haber fallado antes.');
+  if (stage === 'instrumented') {
+    const report = read(path.join(root,'android/app/build/reports/update/update-result.json'));
+    await post('Android in-place update evidence', report ? 'Reemplazo real en emulador, sin desinstalar entre versiones. Clave de pruebas del job; no prueba compatibilidad con certificados históricos distribuidos.' : 'No se completó el escenario de actualización.', report || 'Sin resultado de actualización.');
+  }
   if (stage === 'build') {
     for (const p of walk(path.join(root,'android/app/schemas')).filter(p=>p.endsWith('.json'))) {
       const schema = read(p);

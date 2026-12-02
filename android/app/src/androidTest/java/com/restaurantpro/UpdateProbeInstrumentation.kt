@@ -1,10 +1,7 @@
 package com.restaurantpro
 
-import android.app.Activity
-import android.app.Instrumentation
 import android.graphics.Bitmap
 import android.net.Uri
-import android.os.Bundle
 import com.restaurantpro.data.*
 import com.restaurantpro.domain.*
 import com.restaurantpro.network.*
@@ -13,16 +10,14 @@ import org.json.JSONObject
 import java.io.File
 import java.security.MessageDigest
 
-/** Test APK only. Not a JUnit test: invoked explicitly between adb install -r steps. */
-class UpdateProbeInstrumentation : Instrumentation() {
-    private lateinit var options: Bundle
-    override fun onCreate(arguments: Bundle?) { super.onCreate(arguments); options = arguments ?: Bundle(); start() }
-    override fun onStart() {
-        val result = Bundle()
-        try {
-            // Instrumentation.onCreate starts its thread before Application.onCreate.
-            // Wait for the main looper so repository/DataStore initialization is complete.
-            waitForIdleSync()
+/** Invoked explicitly between replacement installations; skipped in the normal UI suite. */
+class UpdateProbeInstrumentation {
+    @org.junit.Test fun preserveRestaurant() {
+        val instrumentation = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
+        val options = androidx.test.platform.app.InstrumentationRegistry.getArguments()
+        org.junit.Assume.assumeTrue(options.containsKey("action"))
+        instrumentation.waitForIdleSync()
+        val targetContext = instrumentation.targetContext
             runBlocking {
                 val app = targetContext.applicationContext as RestaurantApp
                 val repo = app.repo
@@ -78,12 +73,6 @@ class UpdateProbeInstrumentation : Instrumentation() {
                     else -> error("Acción de prueba desconocida")
                 }
             }
-            result.putString("stream", "UPDATE_PROBE_OK ${options.getString("action")}\n")
-            finish(Activity.RESULT_OK, result)
-        } catch (e: Throwable) {
-            result.putString("stream", "UPDATE_PROBE_FAILED ${e.javaClass.simpleName}: ${e.message}\n")
-            finish(Activity.RESULT_CANCELED, result)
-        }
     }
     private fun digest(file: File) = MessageDigest.getInstance("SHA-256").digest(file.readBytes()).joinToString("") { "%02x".format(it) }
 }

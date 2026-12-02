@@ -21,14 +21,15 @@ def probe(action, version):
     installed = run("adb", "shell", "pm", "list", "instrumentation")
     print(installed, flush=True)
     import re
-    components = re.findall(r"instrumentation:([^\s]+/com\.restaurantpro\.UpdateProbeInstrumentation)", installed)
+    components = re.findall(r"instrumentation:([^\s]+/androidx\.test\.runner\.AndroidJUnitRunner)", installed)
     if len(components) != 1:
         raise RuntimeError("No se encontró el runner de actualización en la APK de tests instalada")
     output = run("adb", "shell", "am", "instrument", "-w", "-e", "action", action,
                  "-e", "expectedVersion", version,
+                 "-e", "class", "com.restaurantpro.UpdateProbeInstrumentation",
                  components[0])
     print(output, flush=True)
-    if f"UPDATE_PROBE_OK {action}" not in output or "INSTRUMENTATION_CODE: -1" not in output:
+    if "OK (1 test)" not in output or "INSTRUMENTATION_CODE: -1" not in output:
         raise RuntimeError(f"Falló la prueba de actualización: {action}")
 
 

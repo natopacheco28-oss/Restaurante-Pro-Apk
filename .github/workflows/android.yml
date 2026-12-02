@@ -111,7 +111,13 @@ jobs:
           api-level: 30
           arch: x86_64
           disable-animations: true
-          script: cd android && ./gradlew :app:connectedDebugAndroidTest --stacktrace
+          script: cd android && bash -o pipefail -c './gradlew :app:connectedDebugAndroidTest --stacktrace 2>&1 | tee "$GITHUB_WORKSPACE/android-device-tests.log"'
+      - name: Evidencia accesible de emulador
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await require(process.env.GITHUB_WORKSPACE + '/.github/scripts/android-diagnostics.cjs')({github, context, stage: 'instrumented'});
       - name: Evidencia instrumentada
         if: always()
         uses: actions/upload-artifact@v4

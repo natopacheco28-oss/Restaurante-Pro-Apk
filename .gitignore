@@ -12,5 +12,5 @@ local.properties
 *.jks
 *.keystore
 .env
-core
-core.*
+/core
+/core.*

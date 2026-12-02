@@ -2,6 +2,7 @@ name: Android - tests y APK
 on:
   workflow_dispatch:
   push:
+    branches: ['**']
     paths: ['android/**', '.github/workflows/android.yml']
     tags: ['android-v*']
   pull_request:

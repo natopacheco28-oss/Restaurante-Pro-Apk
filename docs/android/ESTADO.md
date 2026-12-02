@@ -2,7 +2,22 @@
 
 Actualizado: 2026-12-02. Implementación parcial; **no es entrega comercial completa**.
 
-**Última APK `a99c903` — conexión Wi-Fi corregida:** distingue Wi-Fi/Ethernet de datos móviles/VPN, usa la red LAN aunque no tenga Internet y añade **Buscar principal por Wi-Fi**. [Descargar debug actualizado](https://github.com/natopacheco28-oss/Restaurante-Pro-Apk/actions/runs/46954631693/artifacts/15646751979). Build/lint, **33 tests JVM y 18 instrumentados en API 30 aprobados**. [Guía, causas y evidencia](RED_LOCAL_WIFI.md). No se ha probado en el router ni entre los equipos físicos del usuario.
+## Entrega v1.0.1 — nombre, créditos y conservación de datos
+
+[Descargar **RestaurantPro-Movil-v1.0.1-Pruebas**](https://github.com/natopacheco28-oss/Restaurante-Pro-Apk/actions/runs/46968527024/artifacts/15651854176); extraer `RestaurantPro-Movil-v1.0.1-Pruebas.apk`. Revisión `769f2c8`, código de versión `10001`, identificador `com.restaurantpro.android` sin cambios.
+
+- Nombre visible **Restaurant Pro Móvil**, versión en créditos y diagnóstico del servidor.
+- Créditos: **Creada por nathanael Pacheco**, **Contacto: 986 110 7921**.
+- [CI completo aprobado](https://github.com/natopacheco28-oss/Restaurante-Pro-Apk/actions/runs/46968527024): build/lint, **33 JVM**, **8 Python de distribución**, **20 instrumentados aprobados, 0 fallos y 1 omitido intencionalmente**. La prueba omitida en la suite general se invocó por separado tres veces para preparar/verificar/retirar la fixture de actualización; esas tres invocaciones también pasaron.
+- **Reemplazo real v0.1.0 → v1.0.1 aprobado en emulador API 30**, sin desinstalar/limpiar entre versiones: ventas, clientes, catálogo, inventario, recetas, fotos, configuración, credenciales, DataStore y recibos conservados. Ambas APK se reconstruyeron con la misma clave de pruebas del job; **no certifica la firma de APK históricas descargadas**.
+- **Firma permanente pendiente:** la integración no permite configurar Secrets (403). Esta entrega es de evaluación; no se garantiza actualización sobre la APK instalada por el usuario ni una cadena estable entre nuevas compilaciones de evaluación. No desinstalar con datos sin respaldo exportado y verificado.
+- Evidencia: `evidencia/ci-v1.0.1.json`, `gradle-v1.0.1.txt`, `junit-build-v1.0.1.md`, `junit-emulador-v1.0.1.md`, `emulador-v1.0.1.txt`, `update-v1.0.1.json` y `distribution-v1.0.1-local.txt` en esa misma carpeta.
+
+[Política de versiones, firma y transición segura](VERSIONES_Y_ACTUALIZACIONES.md). Windows no se modificó. No se certifica hardware físico ni equivalencia comercial completa.
+
+## Entrega previa: corrección LAN
+
+**APK histórica `a99c903` — conexión Wi-Fi corregida:** distingue Wi-Fi/Ethernet de datos móviles/VPN, usa la red LAN aunque no tenga Internet y añade **Buscar principal por Wi-Fi**. [Descargar debug actualizado](https://github.com/natopacheco28-oss/Restaurante-Pro-Apk/actions/runs/46954631693/artifacts/15646751979). Build/lint, **33 tests JVM y 18 instrumentados en API 30 aprobados**. [Guía, causas y evidencia](RED_LOCAL_WIFI.md). No se ha probado en el router ni entre los equipos físicos del usuario.
 
 ## Histórico de compilaciones anteriores
 
@@ -29,7 +44,9 @@ El esquema generado por KSP/Room contiene **22 tablas** y se conserva en `androi
 
 ## Descargar la compilación de prueba
 
-En [este run](https://github.com/natopacheco28-oss/Restaurante-Pro-Apk/actions/runs/46932427534), sección **Artifacts**, descarga `RestaurantPro-Android-debug`, extrae `app-debug.apk` e instálalo **solo en un equipo de prueba sin datos reales**. La compilación y el job de emulador finalizaron con éxito. El artefacto fue generado de `eae4c43` (mismo código de aplicación que `11a5ec6`, con diagnóstico CI ampliado). GitHub puede pedir iniciar sesión para descargar artefactos.
+En [el run v1.0.1](https://github.com/natopacheco28-oss/Restaurante-Pro-Apk/actions/runs/46968527024), sección **Artifacts**, descarga `RestaurantPro-Movil-v1.0.1-Pruebas`, extrae `RestaurantPro-Movil-v1.0.1-Pruebas.apk` e instálala **solo en un equipo de evaluación**. GitHub puede pedir iniciar sesión. Si la actualización se rechaza por firma, no desinstales una app con datos para forzarla: consulta la guía de versiones y respalda primero.
+
+Los enlaces siguientes documentan compilaciones históricas; no son el instalador recomendado actual.
 
 El artefacto `RestaurantPro-Android-release` de ese run existe, pero **no se ha verificado firma comercial** y no se ofrece como instalador de producción. No se ha publicado una release ni creado un tag de distribución.
 

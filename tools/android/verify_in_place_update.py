@@ -24,7 +24,7 @@ def probe(action, version):
     components = re.findall(r"instrumentation:([^\s]+/androidx\.test\.runner\.AndroidJUnitRunner)", installed)
     if len(components) != 1:
         raise RuntimeError("No se encontró el runner de actualización en la APK de tests instalada")
-    output = run("adb", "shell", "am", "instrument", "-w", "-e", "action", action,
+    output = run("adb", "shell", "am", "instrument", "-w", "-r", "-e", "action", action,
                  "-e", "expectedVersion", version,
                  "-e", "class", "com.restaurantpro.UpdateProbeInstrumentation",
                  components[0])

@@ -4,11 +4,15 @@ import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
@@ -27,6 +31,33 @@ val Orange = Color(0xFFE39131)
     MaterialTheme(colorScheme = colors, shapes = Shapes(medium = RoundedCornerShape(14.dp), large = RoundedCornerShape(20.dp)), content = content)
 }
 
+/** Visibility is local UI state: hidden again when this field leaves composition. */
+@Composable fun PasswordField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    label: String,
+    modifier: Modifier = Modifier
+) {
+    var visible by remember { mutableStateOf(false) }
+    OutlinedTextField(
+        value = value,
+        onValueChange = onValueChange,
+        label = { Text(label) },
+        modifier = modifier,
+        singleLine = true,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+        visualTransformation = if (visible) VisualTransformation.None else PasswordVisualTransformation(),
+        trailingIcon = {
+            IconButton(onClick = { visible = !visible }) {
+                Icon(
+                    imageVector = if (visible) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+                    contentDescription = "${if (visible) "Ocultar" else "Mostrar"} contraseña: $label"
+                )
+            }
+        }
+    )
+}
+
 data class FormField(val key: String, val label: String, val initial: String = "", val secret: Boolean = false,
                      val options: List<Pair<String,String>> = emptyList())
 data class ActionForm(val title: String, val fields: List<FormField>, val description: String = "",
@@ -42,8 +73,11 @@ fun Map<String,String>.v(key: String): String = get(key).orEmpty()
             if (form.description.isNotBlank()) Text(form.description, style = MaterialTheme.typography.bodySmall)
             form.fields.forEach { field ->
                 if (field.options.isNotEmpty()) Choice(field.label, values[field.key].orEmpty(), field.options) { values[field.key] = it }
+                else if (field.secret) key(form, field.key) {
+                    PasswordField(values[field.key].orEmpty(), { values[field.key] = it }, field.label,
+                        modifier = Modifier.fillMaxWidth())
+                }
                 else OutlinedTextField(values[field.key].orEmpty(), { values[field.key] = it }, label = { Text(field.label) },
-                    visualTransformation = if (field.secret) PasswordVisualTransformation() else VisualTransformation.None,
                     modifier = Modifier.fillMaxWidth(), singleLine = field.key !in setOf("note", "notes", "reason", "recipe"))
             }
         }

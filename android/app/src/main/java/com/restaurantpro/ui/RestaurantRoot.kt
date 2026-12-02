@@ -18,7 +18,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -162,7 +161,7 @@ val destinations = listOf(
             Text("RESTAURANT PRO",fontWeight = FontWeight.Bold,fontSize = 25.sp,color = MaterialTheme.colorScheme.primary)
             Text(business,style = MaterialTheme.typography.titleLarge)
             OutlinedTextField(name,{ name = it },label = { Text("Administrador") },modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(password,{ password = it },label = { Text("Clave local") },visualTransformation = PasswordVisualTransformation(),modifier = Modifier.fillMaxWidth())
+            PasswordField(password,{ password = it },"Clave local",modifier = Modifier.fillMaxWidth())
             Button(onClick = { vm.login(name,password); password = "" },modifier = Modifier.fillMaxWidth()) { Text("Entrar a mi restaurante") }
             Text("Sin computadora · Sin nube · Tus datos en esta tableta",style = MaterialTheme.typography.bodySmall)
             Row { TextButton(onClick = { vm.mode("mesero") }) { Text("Modo mesero") }; TextButton(onClick = { vm.mode("cocina") }) { Text("Modo cocina") } }
@@ -176,9 +175,9 @@ val destinations = listOf(
         PageTitle("Conectar ${device.mode}","La tableta principal debe estar encendida en la misma red local.")
         OutlinedTextField(host,{host=it},label={Text("IP de la tableta principal")},modifier=Modifier.fillMaxWidth())
         OutlinedTextField(port,{port=it},label={Text("Puerto")},modifier=Modifier.fillMaxWidth())
-        OutlinedTextField(token,{token=it},label={Text("Token de red")},visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth())
+        PasswordField(token,{token=it},"Token de red",modifier=Modifier.fillMaxWidth())
         OutlinedTextField(name,{name=it},label={Text("Usuario de ${device.mode}")},modifier=Modifier.fillMaxWidth())
-        OutlinedTextField(pin,{pin=it},label={Text("PIN de usuario")},visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth())
+        PasswordField(pin,{pin=it},"PIN de usuario",modifier=Modifier.fillMaxWidth())
         Button(onClick={ vm.remoteLogin(device.copy(host=host.trim(),port=port.toIntOrNull()?:5510,token=token,user=name),pin); pin="" }) { Text("Conectar e iniciar sesión") }
         Text("Red local sin TLS: utiliza Wi-Fi exclusivo del negocio, no la red de clientes. El PIN no se recuerda.",color=MaterialTheme.colorScheme.error)
         TextButton(onClick={vm.mode("principal")}) { Text("Usar como tableta principal") }
@@ -206,13 +205,13 @@ val destinations = listOf(
                     Row { TextButton(onClick={vm.mode("mesero")}) { Text("Soy mesero") }; TextButton(onClick={vm.mode("cocina")}) { Text("Soy cocina") } } }
                 1 -> OutlinedTextField(name,{name=it},label={Text("Nombre del restaurante")},modifier=Modifier.fillMaxWidth())
                 2 -> { OutlinedTextField(currency,{currency=it},label={Text("Símbolo de moneda")}); OutlinedTextField(tax,{tax=it},label={Text("Impuesto % (0 a 100)")}); Text("Se aplica sobre subtotal menos descuento. Puedes cambiarlo en Configuración.") }
-                3 -> { OutlinedTextField(admin,{admin=it},label={Text("Nombre de administrador")}); OutlinedTextField(password,{password=it},label={Text("Clave, mínimo 4 caracteres")},visualTransformation=PasswordVisualTransformation()); OutlinedTextField(confirm,{confirm=it},label={Text("Confirmar clave")},visualTransformation=PasswordVisualTransformation()); Text("No hay una contraseña de fábrica. Consérvala en un lugar seguro.") }
+                3 -> { OutlinedTextField(admin,{admin=it},label={Text("Nombre de administrador")}); PasswordField(password,{password=it},"Clave, mínimo 4 caracteres"); PasswordField(confirm,{confirm=it},"Confirmar clave"); Text("No hay una contraseña de fábrica. Consérvala en un lugar seguro.") }
                 4 -> { OutlinedTextField(product,{product=it},label={Text("Primer producto (opcional)")}); OutlinedTextField(price,{price=it},label={Text("Precio")}); Text("Puedes registrar el catálogo y sus recetas en Productos.") }
                 5 -> OutlinedTextField(tables,{tables=it},label={Text("Número de mesas (0 a 200)")})
                 6 -> { OutlinedTextField(printer,{printer=it},label={Text("IP impresora de red (opcional)")}); Text("Bluetooth, USB OTG, 58/80 mm y prueba se configuran en Impresora. No necesitas instalar una impresora para vender.") }
                 7 -> Text("Esta tableta será PRINCIPAL: caja, administración y base local. Puedes instalar la misma APK en otros dispositivos y elegir Mesero o Cocina desde el acceso.")
                 8 -> { Text("$name · $currency · impuesto $tax% · $tables mesas")
-                    OutlinedTextField(token,{token=it},label={Text("Token de red (mínimo 8 si activas servidor)")},visualTransformation=PasswordVisualTransformation())
+                    PasswordField(token,{token=it},"Token de red (mínimo 8 si activas servidor)")
                     Row(verticalAlignment=Alignment.CenterVertically) { Checkbox(enable,{enable=it}); Text("Activar servidor al terminar") }
                     Text("La principal debe permanecer encendida. Usa Wi-Fi exclusivo del negocio. Puedes activar compatibilidad para APK antiguas desde Red.") }
             }

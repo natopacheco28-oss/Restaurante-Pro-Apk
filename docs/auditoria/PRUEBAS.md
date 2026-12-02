@@ -1,5 +1,11 @@
 # Evidencia y reproducción
 
+> **Actualización 2026-12-02:** este documento conserva la evidencia de la auditoría inicial.
+> Ya existe implementación Android parcial y compilación debug exitosa; no es aún aceptación comercial.
+> La suite original Windows completó con éxito en CI run `46929902340`.
+> Consulta [estado actual de Android](../android/ESTADO.md) y [arquitectura](../android/ARQUITECTURA.md)
+> para distinguir código escrito, compilación, emulador y pruebas físicas.
+
 Fecha de ejecución: **2026-12-02**. Referencia Windows fija en `source-lock.json`.
 Entorno: Linux x86_64, Python 3.11, SQLite de Python; dependencias exactas en
 `evidencia/python-dependencies.txt` y `requirements-audit.txt`.

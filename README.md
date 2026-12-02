@@ -1,36 +1,53 @@
 # Restaurant Pro Android
 
-**Objetivo: RESTAURANT PRO — PREMIUM TABLET POS**, nativo e independiente de Windows,
-con datos propios, operación offline y tableta principal como servidor local.
+Aplicación Kotlin/Compose en [`android/`](android), con datos SQLite propios y modos principal, mesero y cocina. El objetivo es operar un restaurante desde una tableta, sin PC, EXE ni servicios cloud para las operaciones locales.
 
-> **Estado actual: auditoría técnica (fase 1 en curso). No hay todavía aplicación
-> Android, APK instalable ni producto comercial entregado.** No es una APK cliente
-> de Windows ni se presenta un prototipo como versión terminada.
+> **En desarrollo y validación. No se ha certificado como producto comercial completo.**
+> Hay implementación de POS, administración, inventario, red local, respaldos e impresión; tener código no demuestra equivalencia funcional ni compatibilidad con equipos reales. El estado verificable está en [Estado y pruebas](docs/android/ESTADO.md).
 
-La fuente funcional es [Restaurant-Pro Windows](https://github.com/natopacheco28-oss/Restaurant-Pro),
-fijada para esta auditoría al commit `c88ac12ed48dee2b1be521694e23f5bf637beacf`.
-No se ha modificado ese repositorio ni su ejecutable. Su código no será una
-dependencia de ejecución de Android; solo una referencia verificable de migración.
+## Código y documentación
 
-## Entrega de auditoría
+- [Arquitectura, construcción y límites Android](docs/android/ARQUITECTURA.md).
+- [Estado verificable, pruebas y pendientes](docs/android/ESTADO.md).
+- [Guía de instalación y evaluación en tableta](docs/android/PRUEBA_EN_TABLETA.md).
+- [Matriz Windows → Android](docs/auditoria/MATRIZ_EQUIVALENCIA.md).
+- [Auditoría de la referencia Windows](docs/auditoria/AUDITORIA.md).
+- [Contrato de las 19 acciones TCP](docs/auditoria/CONTRATO_TCP.md).
+- [Pruebas de caracterización de Windows](docs/auditoria/PRUEBAS.md).
+- [Inventario completo de referencia](docs/auditoria/INVENTARIO_GENERADO.md).
 
-- [Informe, reglas reales, hallazgos y puerta de salida](docs/auditoria/AUDITORIA.md).
-- [Matriz de equivalencia funcional y pruebas](docs/auditoria/MATRIZ_EQUIVALENCIA.md).
-- [Contrato de las 19 acciones TCP existentes](docs/auditoria/CONTRATO_TCP.md).
-- [Pruebas ejecutadas, reproducción y límites](docs/auditoria/PRUEBAS.md).
-- [Inventario de operaciones con enlaces al código original](docs/auditoria/INVENTARIO_GENERADO.md).
-- [Esquema v10: columnas, índices y claves foráneas](docs/auditoria/schema-v10.json).
+La referencia funcional es [Restaurant-Pro Windows](https://github.com/natopacheco28-oss/Restaurant-Pro), fijada al commit `c88ac12ed48dee2b1be521694e23f5bf637beacf`. No se ha modificado ese repositorio, su ejecutable ni sus bases de datos. Android no lo necesita en ejecución.
 
-Resultados: **33 pruebas positivas de caracterización + 5 de herramientas aprobadas**;
-**5 fallos esperados estrictos** reproducen defectos críticos de la referencia.
-La suite original completa quedó **bloqueada por falta de `libGL.so.1`** durante
-su recolección. No se han ejecutado pruebas Android ni pruebas en hardware.
+## Compilar Android
 
-## Reproducir la línea base
+Con JDK 17 y Android SDK 35:
 
-Python 3.11:
+```sh
+cd android
+./gradlew :core:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease :app:assembleDebugAndroidTest
+# Con un emulador o dispositivo conectado:
+./gradlew :app:connectedDebugAndroidTest
+```
 
-```bash
+El debug se genera en `android/app/build/outputs/apk/debug/`. El release es **no firmado** si no se configuran los secrets descritos en la arquitectura. El workflow [Android - tests y APK](https://github.com/natopacheco28-oss/Restaurante-Pro-Apk/actions/workflows/android.yml) publica artefactos únicamente cuando existen; un workflow fallido no equivale a una APK.
+
+**Compilación de prueba disponible:** [descargar artefacto debug](https://github.com/natopacheco28-oss/Restaurante-Pro-Apk/actions/runs/46932427534/artifacts/15633779693). Ese run pasó build y emulador API 30. Extrae el ZIP y usa `app-debug.apk` solo para evaluación, no producción.
+
+## Alcance implementado, pendiente de aceptación
+
+- Configuración inicial local, administrador, tema claro/oscuro y navegación adaptable.
+- POS, caja, catálogo/fotos/recetas, clientes/puntos, proveedores/gastos, personal y mesas.
+- Almacén: insumos, kardex, caducidades, sin movimiento y compras/recepción FEFO.
+- Venta con inventario, puntos y recibo idempotente dentro de una transacción Room.
+- Servidor TCP local con servicio foreground, sesiones y modo compatible explícito para clientes antiguos.
+- Respaldos internos y exportación/restauración cifrada con configuración y medios.
+- Reportes locales/CSV, preview de ticket y transportes ESC/POS Bluetooth/USB/TCP.
+
+**Todavía hay brechas importantes:** compatibilidad con APK reales, pruebas multidispositivo e impresoras, migraciones futuras, ACL granular, flujos completos de comandas/manuales y cobro, alertas, exportaciones XLSX/PDF, restauración de borradores y otros puntos de la matriz. No se presentan como terminados.
+
+## Reproducir auditoría de Windows
+
+```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-audit.txt
 .venv/bin/python tools/fetch_windows_source.py
@@ -38,32 +55,6 @@ python3 -m venv .venv
 .venv/bin/python -m pytest tests/audit tests/tooling -q -rxX
 ```
 
-La descarga se guarda en `.audit-source/windows` (ignorada por Git), verifica los
-205 archivos por SHA-256 y nunca utiliza una base de datos de un restaurante.
-El inventario ejecuta las migraciones originales sobre una SQLite temporal.
-`auditoria.yml` configura la repetición en CI; **no es aún un build Android**.
+La descarga de referencia permanece ignorada en `.audit-source/windows`; verifica 205 archivos por SHA-256 y trabaja con SQLite temporal, no con datos de un restaurante. La limitación local de Qt se resolvió para CI instalando sus bibliotecas nativas: el run [46929902340](https://github.com/natopacheco28-oss/Restaurante-Pro-Apk/actions/runs/46929902340), que incluye la suite original intacta, terminó con éxito.
 
-## Orden de trabajo y criterio de entrega
-
-1. **Auditoría — en curso:** completar revisión semántica de UI/controladores,
-   suite original y decisiones de compatibilidad/seguridad. Ver pendientes del informe.
-2. Inventario validado y arquitectura Android — pendiente.
-3. Diseño visual completo y adaptativo — pendiente.
-4. Reglas de negocio, Room y migraciones — pendiente.
-5. Aplicación principal Kotlin/Compose — pendiente.
-6. Servidor local Android — pendiente.
-7. Compatibilidad con APK existentes — pendiente, requiere sus versiones concretas.
-8. Impresión/periféricos Android — pendiente.
-9. Pruebas funcionales/emuladores/multidispositivo — pendiente.
-10. GitHub Actions Android, firma y APK — pendiente.
-11. Documentación operativa y entrega comercial — pendiente.
-
-La implementación futura vivirá en `/android`, con Kotlin, Compose Material 3,
-MVVM, StateFlow, Room, DataStore y servicios locales. No dependerá del EXE, una
-PC, la base Windows, Firebase ni servidores externos para operar. En modo
-principal, la tableta deberá permanecer encendida para atender a meseros/cocina.
-
-No se dará una fase por terminada por tener carpetas, pantallas decorativas o
-un workflow sin ejecutar. Venta, inventario, puntos, respaldo, permisos y
-confirmación de operaciones necesitan pruebas; los periféricos y las APK
-existentes necesitan además validación real identificada y documentada.
+No se afirmarán pruebas físicas basándose en emuladores ni se llamará «terminado» a un conjunto de pantallas o a una compilación aislada.

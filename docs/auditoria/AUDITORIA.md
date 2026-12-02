@@ -1,5 +1,11 @@
 # Restaurant Pro Android — auditoría de migración
 
+> **Actualización 2026-12-02:** este documento conserva la evidencia de la auditoría inicial.
+> Ya existe implementación Android parcial y compilación debug exitosa; no es aún aceptación comercial.
+> La suite original Windows completó con éxito en CI run `46929902340`.
+> Consulta [estado actual de Android](../android/ESTADO.md) y [arquitectura](../android/ARQUITECTURA.md)
+> para distinguir código escrito, compilación, emulador y pruebas físicas.
+
 **Fecha:** 2026-12-02 · **Estado:** fase 1 en curso; no autorizada para producción.
 
 ## 1. Alcance y procedencia

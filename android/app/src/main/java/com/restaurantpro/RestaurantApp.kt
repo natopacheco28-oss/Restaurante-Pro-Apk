@@ -23,6 +23,7 @@ class RestaurantApp : Application() {
         private set
     lateinit var printer: ThermalPrinter
         private set
+    val credentials by lazy { CredentialVault(this) }
     lateinit var deviceStore: DeviceStore
         private set
     override fun onCreate() {

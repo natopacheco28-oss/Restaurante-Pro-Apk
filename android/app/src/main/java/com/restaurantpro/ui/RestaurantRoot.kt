@@ -20,6 +20,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.*
 import com.restaurantpro.core.Decimal
@@ -156,14 +157,14 @@ val destinations = listOf(
 }
 
 @Composable fun LocalLogin(vm: PosViewModel, business: String) {
-    var name by rememberSaveable { mutableStateOf("admin") }; var password by remember { mutableStateOf("") }
+    val busy by vm.busy.collectAsStateWithLifecycle()
     Box(Modifier.fillMaxSize().background(Navy), contentAlignment = Alignment.Center) {
         Panel(Modifier.widthIn(max = 460.dp).padding(20.dp)) {
             Text("RESTAURANT PRO",fontWeight = FontWeight.Bold,fontSize = 25.sp,color = MaterialTheme.colorScheme.primary)
             Text(business,style = MaterialTheme.typography.titleLarge)
-            OutlinedTextField(name,{ name = it },label = { Text("Administrador") },modifier = Modifier.fillMaxWidth())
-            PasswordField(password,{ password = it },"Clave local",modifier = Modifier.fillMaxWidth())
-            Button(onClick = { vm.login(name,password); password = "" },modifier = Modifier.fillMaxWidth()) { Text("Entrar a mi restaurante") }
+            LoginFields("principal", initialUser = "admin", busy = busy,
+                load = {vm.app.credentials.read("principal")}, forget = {vm.app.credentials.forget("principal")},
+                error = {vm.notice.value = it}, submit = {user, password, remember -> vm.login(user, password, remember)})
             Text("Sin computadora · Sin nube · Tus datos en esta tableta",style = MaterialTheme.typography.bodySmall)
             AboutButton()
             Row { TextButton(onClick = { vm.mode("mesero") }) { Text("Modo mesero") }; TextButton(onClick = { vm.mode("cocina") }) { Text("Modo cocina") } }
@@ -172,7 +173,14 @@ val destinations = listOf(
 }
 @Composable fun RemoteLogin(vm: PosViewModel, device: DeviceConfig) {
     var host by rememberSaveable(device.host) { mutableStateOf(device.host) }; var port by rememberSaveable(device.port) { mutableStateOf(device.port.toString()) }
-    var token by remember(device.token) { mutableStateOf(device.token) }; var name by rememberSaveable(device.user) { mutableStateOf(device.user) }; var pin by remember { mutableStateOf("") }
+    var token by remember(device.token) { mutableStateOf(device.token) }
+    val busy by vm.busy.collectAsStateWithLifecycle()
+    val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    LaunchedEffect(device.mode, lifecycleOwner) {
+        lifecycleOwner.lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) {
+            while (true) { vm.discoverPrincipals(); kotlinx.coroutines.delay(20000) }
+        }
+    }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(28.dp),verticalArrangement = Arrangement.spacedBy(14.dp)) {
         PageTitle("Conectar ${device.mode}","La tableta principal debe estar encendida en la misma red local.")
         val searching by vm.discovering.collectAsStateWithLifecycle()
@@ -180,19 +188,26 @@ val destinations = listOf(
         val discoveryMessage by vm.discoveryMessage.collectAsStateWithLifecycle()
         OutlinedButton(onClick={vm.discoverPrincipals()},enabled=!searching) { Text(if(searching) "Buscando…" else "Buscar principal por Wi-Fi") }
         if(discoveryMessage.isNotBlank()) Text(discoveryMessage)
+        LaunchedEffect(found) {
+            // Auto-select only a unique principal and only if no endpoint was selected.
+            if (found.size == 1 && host.isBlank()) { host = found.single().host; port = found.single().port.toString() }
+        }
         found.forEach { principal ->
-            OutlinedButton(onClick={host=principal.host;port=principal.port.toString()},modifier=Modifier.fillMaxWidth()) {
+            OutlinedButton(enabled=!busy,onClick={host=principal.host;port=principal.port.toString()},modifier=Modifier.fillMaxWidth()) {
                 Text("${principal.name} · ${principal.host}:${principal.port}")
             }
         }
         Text("Usa la IP Wi-Fi mostrada en Red local de la principal, no la IP de datos móviles ni la del router. No se necesita Internet.")
-        OutlinedTextField(host,{host=it},label={Text("IP de la tableta principal")},modifier=Modifier.fillMaxWidth())
-        OutlinedTextField(port,{port=it},label={Text("Puerto")},modifier=Modifier.fillMaxWidth())
+        OutlinedTextField(host,{host=it},enabled=!busy,label={Text("IP de la tableta principal")},modifier=Modifier.fillMaxWidth())
+        OutlinedTextField(port,{port=it},enabled=!busy,label={Text("Puerto")},modifier=Modifier.fillMaxWidth())
         PasswordField(token,{token=it},"Token de red",modifier=Modifier.fillMaxWidth())
-        OutlinedTextField(name,{name=it},label={Text("Usuario de ${device.mode}")},modifier=Modifier.fillMaxWidth())
-        PasswordField(pin,{pin=it},"PIN de usuario",modifier=Modifier.fillMaxWidth())
-        Button(onClick={ vm.remoteLogin(device.copy(host=host.trim(),port=port.toIntOrNull()?:5510,token=token,user=name),pin); pin="" }) { Text("Conectar e iniciar sesión") }
-        Text("Red local sin TLS: utiliza Wi-Fi exclusivo del negocio, no la red de clientes. El PIN no se recuerda.",color=MaterialTheme.colorScheme.error)
+        LoginFields(device.mode, host.trim(), port.toIntOrNull() ?: 5510, device.user, busy,
+            load = {vm.app.credentials.read(device.mode, host.trim(), port.toIntOrNull() ?: 5510)},
+            forget = {vm.app.credentials.forget(device.mode, host.trim(), port.toIntOrNull() ?: 5510)},
+            error = {vm.notice.value = it},
+            submit = {user, pin, remember -> vm.remoteLogin(device.copy(host=host.trim(),port=port.toIntOrNull()?:5510,token=token,user=user),pin,remember)})
+        Text("Búsqueda automática mientras esta pantalla está abierta. Si hay varias principales, selecciona la de tu negocio. Si el router bloquea multicast, puedes introducir la IP manualmente.")
+        Text("Red local sin TLS: utiliza Wi-Fi exclusivo del negocio, no la red de clientes.",color=MaterialTheme.colorScheme.error)
         AboutButton()
         TextButton(onClick={vm.mode("principal")}) { Text("Usar como tableta principal") }
         TextButton(onClick={vm.mode(if(device.mode=="mesero") "cocina" else "mesero")}) { Text("Cambiar a ${if(device.mode=="mesero") "cocina" else "mesero"}") }

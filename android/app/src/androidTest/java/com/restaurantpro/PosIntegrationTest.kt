@@ -193,6 +193,38 @@ class PosIntegrationTest {
             assertEquals(2, calls.get())
         } finally { server.stop(); store.save(previous) }
     } }
+    @Test fun slowLoginBeyondLegacyTimeoutStillAuthenticatesAndWrongPinClearsSession() { runBlocking {
+        seed()
+        val store = DeviceStore(context)
+        val previous = store.read()
+        val server = LocalServer(handler)
+        try {
+            server.start(15531)
+            val remote = RemoteClient(store, LanConnector { _, port ->
+                Socket("127.0.0.1", port).apply { soTimeout = 10000 }
+            })
+            val config = DeviceConfig(mode="mesero", host="192.168.1.20", port=server.status.value.port, token="test-network", user="Ana")
+            remote.login(config, "1234")
+            assertTrue(remote.sessionToken.isNotBlank())
+            assertTrue(runCatching { remote.login(config, "wrong-pin") }.isFailure)
+            assertTrue(remote.sessionToken.isBlank())
+            assertEquals(0L, remote.userId)
+            // A controlled TCP peer waits longer than the normal 10s frame timeout.
+            java.net.ServerSocket(0).use { delayed ->
+                val peer = async(Dispatchers.IO) {
+                    delayed.accept().use { socket ->
+                        WireLine.read(socket.getInputStream().buffered())
+                        delay(11000)
+                        socket.getOutputStream().write("{\"ok\":true,\"session_token\":\"slow-test-session\",\"user\":{\"id\":1}}\n".toByteArray())
+                    }
+                }
+                val slow = RemoteClient(store, LanConnector { _, _ -> Socket("127.0.0.1", delayed.localPort).apply { soTimeout = 10000 } })
+                slow.login(config, "1234")
+                assertEquals("slow-test-session", slow.sessionToken)
+                peer.await()
+            }
+        } finally { server.stop(); store.save(previous) }
+    } }
     @Test fun backupIncludesWalMediaSettingsAndRejectsWrongPassword() { runBlocking {
         seed(true);repo.openCash(admin,0);repo.checkout(admin,CheckoutRequest("backup-sale-1",listOf(CartLine(1,"Taco",10000)),customerId=1))
         val backup=BackupManager(context,repo,images);val bytes=backup.export(admin,"backup-password")

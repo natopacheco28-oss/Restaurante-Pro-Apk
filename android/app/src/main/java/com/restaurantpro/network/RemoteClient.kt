@@ -33,10 +33,11 @@ class RemoteClient(private val store: DeviceStore, private val connector: LanCon
     var userId: Long = 0
         private set
     suspend fun login(config: DeviceConfig, password: String) {
+        logout()
         require(config.mode in setOf("mesero", "cocina") && config.port in 1024..65535)
         val reply = request(config, JSONObject().put("action", "login").put("role", config.mode).put("user", config.user).put("pin", password), false)
         sessionToken = reply.optString("session_token")
-        require(sessionToken.isNotBlank()) { "Este cliente necesita el servidor Android con sesiones. Las APK legadas siguen usando su modo compatible." }
+        require(sessionToken.isNotBlank()) { "La principal no entregó una sesión. Registra un usuario activo con este rol en Personal de la principal Android. El modo libre de las APK antiguas no permite entrar con este cliente." }
         userId = reply.getJSONObject("user").getLong("id")
         store.save(config)
     }
@@ -48,9 +49,15 @@ class RemoteClient(private val store: DeviceStore, private val connector: LanCon
         require(bytes.size <= WireLine.LIMIT)
         connector.connect(config.host.trim(), config.port).use { socket ->
             socket.getOutputStream().write(bytes); socket.getOutputStream().flush()
-            val reply = try { JSONObject(WireLine.utf8(WireLine.read(socket.getInputStream()))) }
+            // Password verification on lower-end tablets can exceed the normal 10s read budget.
+            // Keep the legacy framing/timeout unchanged for every other action.
+            if (payload.optString("action") == "login") socket.soTimeout = 30000
+            val reply = try { JSONObject(WireLine.utf8(WireLine.read(socket.getInputStream().buffered()))) }
             catch (e: java.net.SocketTimeoutException) {
-                throw java.io.IOException("La principal no respondió a tiempo. Si enviaste un pedido, conserva el pendiente y reintenta con el mismo identificador; no lo envíes como uno nuevo.", e)
+                val message = if (payload.optString("action") == "login")
+                    "La principal ${config.host}:${config.port} aceptó la conexión pero no completó el acceso en 30 segundos. Comprueba el servidor activo, las restricciones de batería y la red Wi-Fi. Tu PIN permanece para reintentar."
+                else "La principal no respondió a tiempo. Si enviaste un pedido, conserva el pendiente y reintenta con el mismo identificador; no lo envíes como uno nuevo."
+                throw java.io.IOException(message, e)
             }
             if (reply.optBoolean("session_revoked")) logout()
             check(reply.optBoolean("ok")) { reply.optString("message", "El servidor rechazó la operación.") }

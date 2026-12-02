@@ -46,7 +46,7 @@ class LocalServer(private val handler: ProtocolHandler) {
                             client.use {
                                 it.soTimeout = 10000
                                 val response = try {
-                                    val request = JSONObject(WireLine.utf8(WireLine.read(it.getInputStream())))
+                                    val request = JSONObject(WireLine.utf8(WireLine.read(it.getInputStream().buffered())))
                                     handler.handle(request, it.inetAddress.hostAddress ?: "desconocido")
                                 } catch (_: Exception) { JSONObject().put("ok", false).put("message", "Petición inválida o incompleta (máximo 64 KiB, JSON UTF-8 terminado en salto de línea).") }
                                 val bytes = (response.toString() + "\n").toByteArray(Charsets.UTF_8)

@@ -87,7 +87,11 @@ import java.time.LocalDate
             Text(addresses.joinToString("\n"){"${it.label}: ${it.ip} /${it.prefix}"}.ifBlank{"Sin dirección Wi-Fi/Ethernet. Conecta la principal a la red del negocio."},fontSize=24.sp,fontWeight=FontWeight.Bold)
             Text("Puerto ${if(status.running)status.port else settings.port}",fontSize=24.sp)
             Text(status.message)
-            Text("En meseros/cocina pulsa Buscar principal por Wi-Fi o escribe esta IP y el puerto mostrado. No uses la IP del router ni datos móviles. La principal debe permanecer encendida, preferentemente conectada a corriente. Android o el fabricante pueden restringir la red al suspenderse.")
+            val sleepProtection by com.restaurantpro.network.PosServerService.sleepProtection.collectAsState()
+            Text(if (sleepProtection) "Protección de reposo activa (CPU y Wi-Fi; pantalla libre)" else "Protección de reposo inactiva")
+            val power = vm.app.getSystemService(android.os.PowerManager::class.java)
+            Text(if (power.isIgnoringBatteryOptimizations(vm.app.packageName)) "Android: sin optimización de batería" else "Android: optimización de batería activa. Para turnos con pantalla apagada, selecciona Sin restricciones en los ajustes de la app.")
+            Text("Meseros/cocina buscan esta principal automáticamente. También puedes escribir esta IP y puerto. Puedes apagar o bloquear la pantalla: el servicio mantiene CPU y Wi-Fi activos sin iluminarla. No apagues la tableta ni fuerces el cierre. Revisa las restricciones de batería del fabricante y usa corriente durante turnos largos.")
             Row(Modifier.horizontalScroll(rememberScrollState())){Button(onClick={permissions();vm.startServer()},enabled=!status.running){Text("Activar")};TextButton(onClick={vm.stopServer()},enabled=status.running){Text("Detener")};TextButton(onClick={addresses=LocalNetwork(vm.app).addresses()}){Text("Actualizar IP")}}
         }
         OutlinedButton(onClick={form(ActionForm("Configuración TCP",listOf(FormField("port","Puerto",settings.port.toString()),FormField("token","Token de red (mínimo 8)",settings.networkToken,secret=true),FormField("legacy","Permitir APK antiguas",settings.legacyEnabled.toString(),options=yesNo)),"Las APK antiguas no prueban identidad ni cifran tráfico. Usa una red privada exclusiva. Guardar detiene el servidor; actívalo de nuevo."){v->

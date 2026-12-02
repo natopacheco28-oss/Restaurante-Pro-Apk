@@ -76,9 +76,10 @@ class PosViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
     fun requireActor(): Actor = requireNotNull(actor.value) { "Inicia sesión." }
-    fun login(user: String, password: String) = perform("Sesión iniciada") {
+    fun login(user: String, password: String, remember: Boolean = false) = perform("Sesión iniciada") {
         val userActor = repo.login(user, password)
         require(userActor.role == "admin") { "Para mesero/cocina elige su modo y conecta a la principal." }
+        rememberLogin("principal", "", 5510, user, password, remember)
         actor.value = userActor
     }
     fun logout() { actor.value = null; remote.logout(); polling?.cancel(); cart.value = emptyList() }
@@ -87,7 +88,7 @@ class PosViewModel(application: Application) : AndroidViewModel(application) {
     }
     fun mode(mode: String) = perform("") {
         require(app.deviceStore.read().pending.isBlank()) { "Resuelve la operación pendiente antes de cambiar de modo." }
-        app.stopService(Intent(app, PosServerService::class.java)); logout()
+        stopServer(); logout()
         app.deviceStore.save(app.deviceStore.read().copy(mode = mode))
     }
     fun theme(dark: Boolean) = perform("") { app.deviceStore.save(app.deviceStore.read().copy(dark = dark)) }
@@ -126,11 +127,12 @@ class PosViewModel(application: Application) : AndroidViewModel(application) {
         require(repo.dao.receipt("checkout:${request.getString("operationId")}") == null) { "La venta sí está registrada. Pulsa confirmar pendiente para recuperar su ticket." }
         app.deviceStore.save(config.copy(pending = ""))
     }
-    fun remoteLogin(config: DeviceConfig, password: String) = perform("Conectado a la principal") {
+    fun remoteLogin(config: DeviceConfig, password: String, remember: Boolean = false) = perform("Conectado a la principal") {
         val stored = app.deviceStore.read()
         remote.login(config.copy(pending = stored.pending, dark = stored.dark), password)
+        rememberLogin(config.mode, config.host, config.port, config.user, password, remember)
+        try { refreshRemote() } catch (e: Exception) { remote.logout(); throw e }
         actor.value = Actor(remote.userId, config.user, config.mode)
-        refreshRemote()
         polling?.cancel()
         polling = viewModelScope.launch(Dispatchers.IO) {
             var failures = 0
@@ -168,7 +170,12 @@ class PosViewModel(application: Application) : AndroidViewModel(application) {
         require(config.networkToken.length >= 8) { "Guarda un token de red de al menos 8 caracteres antes de activar el servidor." }
         androidx.core.content.ContextCompat.startForegroundService(app, Intent(app, PosServerService::class.java))
     }
-    fun stopServer() { app.stopService(Intent(app, PosServerService::class.java)) }
+    private fun rememberLogin(mode: String, host: String, port: Int, user: String, password: String, remember: Boolean) {
+        if (remember) app.credentials.save(mode, host, port, CredentialVault.Login(user, password))
+        else app.credentials.forget(mode, host, port)
+    }
+    fun forgetLogin(mode: String, host: String, port: Int) = perform("") { app.credentials.forget(mode, host, port) }
+    fun stopServer() { PosServerService.stop(app) }
     fun printTicket() = perform("Datos enviados a la impresora. Verifica la salida física antes de reimprimir.") {
         requireActor().requireAdmin()
         app.printer.print(ticket.value, requireNotNull(repo.dao.settings()))

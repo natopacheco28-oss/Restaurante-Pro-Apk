@@ -81,7 +81,7 @@ import java.time.LocalDate
     Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(14.dp)){
         PageTitle("Red local","Esta tableta es la autoridad de los datos")
         Panel(Modifier.fillMaxWidth()){
-            Text(if(status.running)"SERVIDOR ACTIVO"else"SERVIDOR DETENIDO",color=if(status.running)MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.error,fontWeight=FontWeight.Bold)
+            Text(if(status.running)"SERVIDOR ACTIVO" else "SERVIDOR DETENIDO",color=if(status.running)MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.error,fontWeight=FontWeight.Bold)
             Text(ips.joinToString("\n").ifBlank{"Sin dirección IPv4 de red local"},fontSize=28.sp,fontWeight=FontWeight.Bold)
             Text("Puerto ${if(status.running)status.port else settings.port}",fontSize=24.sp)
             Text(status.message)
@@ -104,8 +104,8 @@ import java.time.LocalDate
     Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(14.dp)){
         PageTitle("Impresión térmica","ESC/POS propio · 58 mm / 80 mm")
         Panel(Modifier.fillMaxWidth()){
-            Text("${s.printerType.uppercase()} · ${if(s.paperWidth==32)"58"else"80"} mm",fontSize=24.sp,fontWeight=FontWeight.Bold)
-            Text(if(s.printerType=="tcp")"${s.printerHost}:${s.printerPort}"else s.printerAddress)
+            Text("${s.printerType.uppercase()} · ${if(s.paperWidth==32)"58" else "80"} mm",fontSize=24.sp,fontWeight=FontWeight.Bold)
+            Text(if(s.printerType=="tcp")"${s.printerHost}:${s.printerPort}" else  s.printerAddress)
             Button(onClick={form(ActionForm("Configurar impresora",listOf(FormField("type","Conexión",s.printerType,options=listOf("tcp" to "Ethernet / Wi-Fi","bluetooth" to "Bluetooth emparejado","usb" to "USB OTG")),FormField("width","Papel",s.paperWidth.toString(),options=listOf("32" to "58 mm · 32 caracteres","48" to "80 mm · 48 caracteres")),FormField("host","IP (red)",s.printerHost),FormField("port","Puerto (red)",s.printerPort.toString()),FormField("address","Dirección Bluetooth / USB",s.printerAddress,options=if(bluetooth.isNotEmpty()||usb.isNotEmpty())listOf("" to "Seleccionar dispositivo")+bluetooth.map{it.second to "Bluetooth · ${it.first}"}+usb.map{it.second to "USB · ${it.first}"}else emptyList()),FormField("cut","Corte de papel",s.autoCut.toString(),options=yesNo),FormField("drawer","Apertura de cajón",s.openDrawer.toString(),options=yesNo))){v->
                 val port=v.v("port").toInt();require(port in 1..65535)
                 vm.repo.saveSettings(vm.requireActor(),s.copy(printerType=v.v("type"),paperWidth=v.v("width").toInt(),printerHost=v.v("host"),printerPort=port,printerAddress=v.v("address"),autoCut=v.v("cut").toBoolean(),openDrawer=v.v("drawer").toBoolean()))
@@ -130,7 +130,7 @@ import java.time.LocalDate
             OutlinedButton(onClick={logo.launch("image/*")}){Text("Importar logotipo")}
         }
         Panel(Modifier.fillMaxWidth()){
-            Text("Fidelidad",fontWeight=FontWeight.Bold);Text("${if(s.loyaltyEnabled)"Activada"else"Desactivada"} · ${money(s.centsPerPoint,data)} de compra por punto · 1 punto vale ${money(s.pointValue,data)}")
+            Text("Fidelidad",fontWeight=FontWeight.Bold);Text("${if(s.loyaltyEnabled)"Activada" else "Desactivada"} · ${money(s.centsPerPoint,data)} de compra por punto · 1 punto vale ${money(s.pointValue,data)}")
             OutlinedButton(onClick={form(ActionForm("Reglas de puntos",listOf(FormField("enabled","Activar puntos",s.loyaltyEnabled.toString(),options=yesNo),FormField("rate","Importe de compra por punto",Decimal.display(s.centsPerPoint)),FormField("value","Valor monetario de 1 punto",Decimal.display(s.pointValue)))){v->vm.repo.saveSettings(vm.requireActor(),s.copy(loyaltyEnabled=v.v("enabled").toBoolean(),centsPerPoint=Decimal.money(v.v("rate")),pointValue=Decimal.money(v.v("value"))))})}){Text("Configurar fidelidad")}
         }
         Panel(Modifier.fillMaxWidth()){

@@ -186,7 +186,7 @@ fun money(value: Long, data: Snapshot) = (data.settings?.currency ?: "$") + Deci
 @Composable fun TablesPage(vm:PosViewModel,data:Snapshot,form:(ActionForm)->Unit) {
     val device by vm.device.collectAsState();val remote by vm.remoteTables.collectAsState();val local=device.mode=="principal"
     val tables=if(local)data.tables else remote
-    fun edit(table:DiningTable?=null){form(ActionForm(if(table==null)"Nueva mesa" else "Editar mesa",listOf(FormField("name","Nombre",table?.name?:""),FormField("seats","Asientos",(table?.seats?:4).toString()),FormField("active","Activa",(table?.active?:true).toString(),options=yesNo)))){v->
+    fun edit(table:DiningTable?=null){form(ActionForm(if(table==null)"Nueva mesa" else "Editar mesa",listOf(FormField("name","Nombre",table?.name?:""),FormField("seats","Asientos",(table?.seats?:4).toString()),FormField("active","Activa",(table?.active?:true).toString(),options=yesNo))){v->
         if(local)vm.repo.saveTable(vm.requireActor(),DiningTable(table?.id?:0,v.v("name"),v.v("seats").toInt(),v.v("active").toBoolean()))
         else{val r=JSONObject().put("action",if(table==null)"add_table" else "set_table").put("name",v.v("name")).put("seats",v.v("seats").toInt()).put("active",v.v("active").toBoolean());if(table!=null)r.put("id",table.id);vm.remote.request(vm.app.deviceStore.read(),r);vm.refreshRemote()}
     })}
@@ -195,8 +195,8 @@ fun money(value: Long, data: Snapshot) = (data.settings?.currency ?: "$") + Deci
         LazyVerticalGrid(GridCells.Adaptive(190.dp),horizontalArrangement=Arrangement.spacedBy(12.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
             items(tables,key={it.id}){t->Panel{
                 val count=data.comandas.count{it.tableName==t.name&&it.status in STATUSES.take(3)}
-                Text(t.name,fontWeight=FontWeight.Bold,fontSize=22.sp);Text("${t.seats} asientos · ${if(t.active)"Activa"else"Inactiva"}")
-                if(local)Text(if(count==0)"Sin pedidos activos"else"$count pedidos activos",color=if(count>0)MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary)
+                Text(t.name,fontWeight=FontWeight.Bold,fontSize=22.sp);Text("${t.seats} asientos · ${if(t.active)"Activa" else "Inactiva"}")
+                if(local)Text(if(count==0)"Sin pedidos activos" else "$count pedidos activos",color=if(count>0)MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary)
                 if(device.mode!="cocina")OutlinedButton(onClick={edit(t)}){Text("Editar")}
             }}
         }

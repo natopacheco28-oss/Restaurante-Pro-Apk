@@ -2,7 +2,20 @@
 
 Actualizado: 2026-12-02. Implementación parcial; **no es entrega comercial completa**.
 
-## Entrega v1.0.1 — nombre, créditos y conservación de datos
+## Entrega v1.0.2 — acceso y principal con pantalla apagada
+
+[Descargar **RestaurantPro-Movil-v1.0.2-Pruebas**](https://github.com/natopacheco28-oss/Restaurante-Pro-Apk/actions/runs/46979690322/artifacts/15658716822); extraer `RestaurantPro-Movil-v1.0.2-Pruebas.apk`. Revisión `d2e9457`, código `10002`.
+
+- PIN conservado al reintentar; opción de recordar usuario/contraseña cifrados para los tres roles; búsqueda de principal automática en la pantalla de conexión.
+- Servicio de primer plano con locks de CPU/Wi-Fi, sin mantener la pantalla encendida, liberación al detener y reinicio controlado tras recuperación del proceso por Android. Doze/OEM requieren revisar ajustes de batería; no reinicia tras apagado/forzar cierre.
+- Lectura TCP con buffer y plazo de login de 30 segundos, sin rebajar PBKDF2 ni reenviar pedidos automáticamente. La causa exacta del timeout del usuario no se midió en hardware.
+- [CI completo aprobado](https://github.com/natopacheco28-oss/Restaurante-Pro-Apk/actions/runs/46979690322): **33 JVM + 8 Python**, **26 instrumentados aprobados, 0 fallos y 1 omitido intencional**; escenario de reemplazo separado también aprobado. Incluye prueba de pantalla apagada breve con TCP loopback y prueba de inicio de búsqueda automática con resultado controlado. Sin prueba física entre equipos/router ni reposo prolongado.
+- **Firma distinta de la APK v1.0.1 enlazada anteriormente:** Android no permitirá reemplazar directamente aquel binario. La firma permanente sigue pendiente por falta de permiso de Secrets (403). No desinstalar una instalación con datos; conservarla hasta disponer de respaldo exportado/verificado y transición segura.
+- [Guía y evidencia v1.0.2](ACCESO_Y_REPOSO.md); evidencia técnica en `evidencia/*v1.0.2*`.
+
+## Histórico: v1.0.1
+
+### v1.0.1 — nombre, créditos y conservación de datos
 
 [Descargar **RestaurantPro-Movil-v1.0.1-Pruebas**](https://github.com/natopacheco28-oss/Restaurante-Pro-Apk/actions/runs/46968527024/artifacts/15651854176); extraer `RestaurantPro-Movil-v1.0.1-Pruebas.apk`. Revisión `769f2c8`, código de versión `10001`, identificador `com.restaurantpro.android` sin cambios.
 
@@ -44,7 +57,7 @@ El esquema generado por KSP/Room contiene **22 tablas** y se conserva en `androi
 
 ## Descargar la compilación de prueba
 
-En [el run v1.0.1](https://github.com/natopacheco28-oss/Restaurante-Pro-Apk/actions/runs/46968527024), sección **Artifacts**, descarga `RestaurantPro-Movil-v1.0.1-Pruebas`, extrae `RestaurantPro-Movil-v1.0.1-Pruebas.apk` e instálala **solo en un equipo de evaluación**. GitHub puede pedir iniciar sesión. Si la actualización se rechaza por firma, no desinstales una app con datos para forzarla: consulta la guía de versiones y respalda primero.
+En [el run v1.0.2](https://github.com/natopacheco28-oss/Restaurante-Pro-Apk/actions/runs/46979690322), sección **Artifacts**, descarga `RestaurantPro-Movil-v1.0.2-Pruebas`, extrae `RestaurantPro-Movil-v1.0.2-Pruebas.apk` e instálala **solo en un equipo de evaluación**. GitHub puede pedir iniciar sesión. Tiene firma distinta de la APK v1.0.1 distribuida; no desinstales una app con datos para forzarla: consulta la guía de versiones y respalda primero.
 
 Los enlaces siguientes documentan compilaciones históricas; no son el instalador recomendado actual.
 

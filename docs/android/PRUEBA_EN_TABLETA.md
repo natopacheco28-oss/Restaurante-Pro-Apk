@@ -6,14 +6,14 @@ La compilación debug no es una release comercial firmada ni una certificación 
 ## 1. Descargar e instalar
 
 1. Abre el run de GitHub enlazado en [ESTADO.md](ESTADO.md).
-2. En **Artifacts**, descarga `RestaurantPro-Movil-v1.0.1-Pruebas` y extrae `RestaurantPro-Movil-v1.0.1-Pruebas.apk`.
+2. En **Artifacts**, descarga `RestaurantPro-Movil-v1.0.2-Pruebas` y extrae `RestaurantPro-Movil-v1.0.2-Pruebas.apk`.
 3. Copia la APK a una tableta/teléfono Android 8.0 o superior (API 26+).
-4. Autoriza temporalmente instalar desde la aplicación de archivos que utilices e instala. También puedes usar `adb install -r RestaurantPro-Movil-v1.0.1-Pruebas.apk` desde un equipo de desarrollo.
+4. Autoriza temporalmente instalar desde la aplicación de archivos que utilices e instala. También puedes usar `adb install -r RestaurantPro-Movil-v1.0.2-Pruebas.apk` desde un equipo de desarrollo.
 5. Revoca después el permiso de instalar aplicaciones desconocidas. No desinstales una instalación con datos que necesites conservar sin exportar antes su respaldo.
 
 La APK sin firma no se publica como instalador. Mantener una misma firma es necesario para actualizar conservando los datos. La APK `-Pruebas` utiliza firma de evaluación y no debe utilizarse para distribución comercial. **No desinstales si Android rechaza la actualización por firma diferente.** Consulta la [política de versiones y transición segura](VERSIONES_Y_ACTUALIZACIONES.md).
 
-Comprueba **Créditos y versión** en el acceso, asistente o barra superior: v1.0.1, «Creada por nathanael Pacheco» y «Contacto: 986 110 7921».
+Comprueba **Créditos y versión** en el acceso, asistente o barra superior: v1.0.2, «Creada por nathanael Pacheco» y «Contacto: 986 110 7921».
 
 ## 2. Configurar la principal sin Windows
 
@@ -30,11 +30,20 @@ Comprueba **Créditos y versión** en el acceso, asistente o barra superior: v1.
 - Conecta los equipos a una red local confiable sin aislamiento entre clientes. No abras puertos del router hacia Internet.
 - En la principal, crea usuarios mesero y cocina con sus PIN en **Personal**.
 - En **Red local**, guarda un token compartido de al menos ocho caracteres y activa el servidor. Comprueba el estado y el puerto real: empieza en 5510 y puede usar un puerto alternativo si está ocupado.
-- Instala la APK corregida en principal y clientes. En el otro equipo elige **mesero** o **cocina** y pulsa **Buscar principal por Wi-Fi**. Selecciona la principal e introduce token y credenciales. Si no aparece, introduce manualmente la IPv4 Wi-Fi/Ethernet y el puerto mostrados en Red local de la principal. No uses `localhost`, datos móviles ni la IP del router. Consulta [diagnóstico Wi-Fi y aislamiento del router](RED_LOCAL_WIFI.md).
+- Utiliza la misma versión corregida en principal y clientes, respetando la advertencia de firma y respaldo. En el otro equipo elige **mesero** o **cocina** y espera la **búsqueda automática**. El botón **Buscar principal por Wi-Fi** queda como reintento. Selecciona la principal e introduce token y credenciales. Si no aparece, introduce manualmente la IPv4 Wi-Fi/Ethernet y el puerto mostrados en Red local de la principal. No uses `localhost`, datos móviles ni la IP del router. Consulta [diagnóstico Wi-Fi y aislamiento del router](RED_LOCAL_WIFI.md).
 - El mesero envía una comanda; debe mostrarse confirmada solo después de la respuesta de la principal. Corta Wi-Fi durante el envío y comprueba el estado pendiente y la recuperación, sin crear un pedido nuevo para forzar confirmación.
 - En cocina, cambia el estado y verifica su propagación. No se ha realizado aún esta prueba en dos equipos físicos; el test de socket loopback no la sustituye.
 
 Las APK antiguas requieren activar explícitamente **modo compatible**. Ese modo hereda debilidades de autenticación del contrato original; el token compartido no proporciona cifrado de transporte. Registrar binario/hash y versión de cada cliente y probar todas sus acciones contra ambos servidores antes de certificar compatibilidad.
+
+### Acceso y pantalla apagada (v1.0.2)
+
+- El PIN no se borra al pulsar Conectar ni ante un fallo; corrígelo si hace falta y reintenta.
+- **Recordar usuario y contraseña** es opcional para los tres roles. Se guarda cifrado después de autenticar; desmarcar elimina la copia persistente. No compartir un equipo que recuerde la clave del administrador.
+- En Red local de la principal confirma **Protección de reposo activa**. Permite notificaciones y revisa batería **Sin restricciones** en Android/fabricante. Puedes bloquear/apagar la pantalla, no es necesario mantenerla iluminada. Forzar cierre, detener el servicio o apagar el equipo sí interrumpe la red.
+- Prueba durante varios minutos y durante un turno con los equipos físicos. Solo se validó pantalla apagada breve en emulador, no la suspensión prolongada de tu modelo.
+- La APK v1.0.2 de evaluación tiene firma distinta de la v1.0.1 entregada: **no se puede instalar directamente encima de ese binario**. No desinstalar con datos para forzarla.
+- [Cambios, pruebas, configuración y límites](ACCESO_Y_REPOSO.md).
 
 ## 4. Respaldo y recuperación
 

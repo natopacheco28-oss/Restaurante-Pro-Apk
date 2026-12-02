@@ -12,6 +12,7 @@ Aplicación Kotlin/Compose en [`android/`](android), con datos SQLite propios y 
 - [Guía de instalación y evaluación en tableta](docs/android/PRUEBA_EN_TABLETA.md).
 - [Actualización: botón de mostrar claves e icono del usuario](docs/android/ACTUALIZACION_CLAVES_ICONO.md).
 - [Corrección Wi-Fi, IP de la principal y búsqueda automática](docs/android/RED_LOCAL_WIFI.md).
+- [Acceso, recordar credenciales, búsqueda automática y principal con pantalla apagada](docs/android/ACCESO_Y_REPOSO.md).
 - [Versiones, nombres de APK, créditos y actualización sin perder datos](docs/android/VERSIONES_Y_ACTUALIZACIONES.md).
 - [Matriz Windows → Android](docs/auditoria/MATRIZ_EQUIVALENCIA.md).
 - [Auditoría de la referencia Windows](docs/auditoria/AUDITORIA.md).

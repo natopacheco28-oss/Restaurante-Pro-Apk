@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "from": {
+    "package": "com.restaurantpro.android",
+    "versionCode": 1,
+    "versionName": "0.1.0",
+    "debuggable": true
+  },
+  "to": {
+    "package": "com.restaurantpro.android",
+    "versionCode": 10002,
+    "versionName": "1.0.2",
+    "debuggable": true
+  },
+  "sameCertificate": true,
+  "replacementInstall": "adb install -r -t",
+  "preserved": [
+    "Room",
+    "sales",
+    "customers",
+    "catalog",
+    "inventory",
+    "recipes",
+    "images",
+    "settings",
+    "DataStore",
+    "operation_receipts"
+  ],
+  "scope": "API 30 emulator; baseline rebuilt from a99c903 with this job's test key, not the historical distributed signing key"
+}
+

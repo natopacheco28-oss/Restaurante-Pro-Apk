@@ -2,6 +2,10 @@
 
 Fecha: 2026-12-02. Primera versión con esta política: **v1.0.1**, `versionCode=10001`.
 
+## Última evaluación v1.0.2
+
+La versión actual es **v1.0.2 / 10002**. [Acceso, recordar credenciales, búsqueda automática y reposo](ACCESO_Y_REPOSO.md) documenta su descarga, validación y límites. La firma de su APK es distinta de la v1.0.1 distribuida: no se puede instalar directamente encima de aquel binario. Esta incompatibilidad no se corrige renombrando el archivo. La política siguiente se introdujo en v1.0.1 y conserva su evidencia histórica.
+
 ## Nombre y créditos
 
 - Nombre visible: **Restaurant Pro Móvil**.

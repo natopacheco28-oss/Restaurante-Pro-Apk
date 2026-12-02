@@ -20,6 +20,9 @@ class UpdateProbeInstrumentation : Instrumentation() {
     override fun onStart() {
         val result = Bundle()
         try {
+            // Instrumentation.onCreate starts its thread before Application.onCreate.
+            // Wait for the main looper so repository/DataStore initialization is complete.
+            waitForIdleSync()
             runBlocking {
                 val app = targetContext.applicationContext as RestaurantApp
                 val repo = app.repo

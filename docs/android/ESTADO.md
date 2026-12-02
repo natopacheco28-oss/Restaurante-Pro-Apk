@@ -2,6 +2,8 @@
 
 Actualizado: 2026-12-02. Implementación parcial; **no es entrega comercial completa**.
 
+**Nueva APK `bfcb8c5`:** botón de mostrar/ocultar en contraseñas, confirmación, PIN y tokens; icono del usuario incorporado. [Descargar debug actualizado](https://github.com/natopacheco28-oss/Restaurante-Pro-Apk/actions/runs/46939311189/artifacts/15638297440). Build/lint, 22 tests JVM y 15 instrumentados en API 30 aprobados. [Detalles y evidencia](ACTUALIZACION_CLAVES_ICONO.md). Los resultados históricos siguientes documentan la línea base anterior.
+
 ## Evidencia disponible
 
 | Verificación | Resultado observado | Evidencia / límite |

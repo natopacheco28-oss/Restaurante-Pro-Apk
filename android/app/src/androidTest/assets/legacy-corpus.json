@@ -1,0 +1,21 @@
+[
+  {"request":{"action":"ping"},"expected":{"ok":true,"app":"Restaurante Pro","protocol":2}},
+  {"request":{"action":"register_device","role":"mesero","waiter":"Ana","pin":"1234"},"expected":{"ok":true,"waiter":"Ana"}},
+  {"request":{"action":"waiters","role":"mesero"},"expected":{"ok":true,"waiters":[{"id":1,"name":"Ana","role":"mesero","needs_pin":true}]}},
+  {"request":{"action":"login","role":"mesero","user":"Ana","pin":"1234"},"expected":{"ok":true,"user":{"id":1,"name":"Ana","role":"mesero"},"protocol":2}},
+  {"request":{"action":"menu"},"expected":{"ok":true,"count":1,"products":[{"id":1,"name":"Taco","price":100.0,"category":"Comida","image_available":true}]}},
+  {"request":{"action":"categories"},"expected":{"ok":true,"categories":[{"id":1,"name":"Comida","sort":0}]}},
+  {"request":{"action":"product_image","product_id":1},"expected":{"ok":true,"product_id":1}},
+  {"request":{"action":"new_comanda","user_id":1,"role":"mesero","waiter_id":1,"table":"Mesa 1","items":[{"product_id":1,"name":"Taco","qty":2,"note":"Sin cebolla"}]},"expected":{"ok":true,"id":2,"folio":2}},
+  {"request":{"action":"comandas","since_id":0,"exclude_delivered":true},"expected":{"ok":true,"full":true,"count":1,"comandas":[{"id":1,"folio":1,"status":"pendiente","waiter_id":1,"table_name":"Mesa 1","created_by_id":1}]}},
+  {"request":{"action":"set_status","id":1,"status":"en_preparacion","role":"cocina","user_id":2},"expected":{"ok":true,"folio":1,"status":"en_preparacion"}},
+  {"request":{"action":"tables"},"expected":{"ok":true,"tables":[{"id":1,"name":"Mesa 1","seats":4,"active":1}]}},
+  {"request":{"action":"add_table","name":"Terraza","seats":6},"expected":{"ok":true,"table":{"id":2,"name":"Terraza","seats":6}}},
+  {"request":{"action":"set_table","id":1,"seats":2},"expected":{"ok":true,"table":{"id":1,"name":"Mesa 1","seats":2}}},
+  {"request":{"action":"customers","search":"María"},"expected":{"ok":true,"customers":[{"id":1,"name":"María","phone":"9981234567","points":0}]}},
+  {"request":{"action":"user_status","user_id":1,"role":"mesero"},"expected":{"ok":true,"registered":true,"active":true,"user_id":1,"role":"mesero"}},
+  {"request":{"action":"reset_user_data","user_id":1,"role":"mesero","developer_pin":"invalid-for-test"},"expected":{"ok":false,"message":"PIN de desarrollador incorrecto."}},
+  {"request":{"action":"sync","menu_version":"desconocida"},"expected":{"ok":true,"changed":true,"count":1}},
+  {"request":{"action":"image","product_id":1,"size":256},"expected":{"ok":true,"product_id":1,"mime":"image/jpeg","size":256}},
+  {"request":{"action":"images","product_ids":[1,999],"size":256},"expected":{"ok":true,"images":[{"ok":true,"product_id":1,"mime":"image/jpeg","size":256}],"missing":[999],"deferred":[],"max_batch":30}}
+]

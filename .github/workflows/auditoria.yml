@@ -1,0 +1,63 @@
+name: Auditoría de referencia Windows (no genera APK)
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'tools/**'
+      - 'tests/**'
+      - 'docs/auditoria/**'
+      - 'requirements-audit.txt'
+      - '.github/workflows/auditoria.yml'
+  push:
+    paths:
+      - 'tools/**'
+      - 'tests/**'
+      - 'docs/auditoria/**'
+      - 'requirements-audit.txt'
+      - '.github/workflows/auditoria.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      QT_QPA_PLATFORM: offscreen
+      QT_QUICK_BACKEND: software
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-audit.txt
+      - name: Dependencias nativas Qt (bloqueo del sandbox local)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libfontconfig1 libdbus-1-3
+      - name: Dependencias de auditoría fijadas
+        run: python -m pip install -r requirements-audit.txt
+      - name: Fuente inmutable y verificación SHA-256
+        run: python tools/fetch_windows_source.py
+      - name: Inventario reproducible
+        run: |
+          python tools/audit_windows.py
+          git diff --exit-code -- docs/auditoria/INVENTARIO_GENERADO.md docs/auditoria/symbols.json docs/auditoria/qml-bindings.json docs/auditoria/schema-v10.json
+      - name: Caracterización y validación de herramientas
+        run: python -m pytest tests/audit tests/tooling -q -rxX --junitxml=audit-results.xml
+      - name: Suite original INTACTA (sin modificar fixtures ni omitir pruebas)
+        working-directory: .audit-source/windows
+        run: python -m pytest -q --junitxml="$GITHUB_WORKSPACE/windows-results.xml"
+      - name: Evidencia CI (no es una APK ni certificación Android)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: auditoria-resultados
+          path: |
+            audit-results.xml
+            windows-results.xml
+          if-no-files-found: warn
+          retention-days: 30

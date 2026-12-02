@@ -1,0 +1,16 @@
+# Fuentes Windows de referencia: nunca forman parte del producto Android.
+.audit-source/
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+# Android (cuando se habilite la implementación)
+.gradle/
+.kotlin/
+**/build/
+local.properties
+*.jks
+*.keystore
+.env
+core
+core.*

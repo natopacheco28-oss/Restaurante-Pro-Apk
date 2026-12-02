@@ -1,6 +1,7 @@
 package com.restaurantpro.network
 
 import android.util.Base64
+import com.restaurantpro.BuildConfig
 import com.restaurantpro.core.WireLine
 import com.restaurantpro.data.*
 import com.restaurantpro.domain.*
@@ -60,7 +61,7 @@ class ProtocolHandler(private val repo: PosRepository, private val images: Image
             } else return error("Inicia sesión. Para APK antiguas activa explícitamente el modo compatible.").put("session_revoked", true)
         }
         when (action) {
-            "ping" -> return ok().put("app", "Restaurante Pro").put("version", "0.1.0").put("protocol", 2)
+            "ping" -> return ok().put("app", "Restaurante Pro").put("version", BuildConfig.VERSION_NAME).put("protocol", 2)
                 .put("role", r.optString("role")).put("menu_version", menu().optString("menu_version"))
                 .put("capabilities", JSONArray(listOf("session_token", "operation_id", "expected_revision")))
             "waiters" -> {

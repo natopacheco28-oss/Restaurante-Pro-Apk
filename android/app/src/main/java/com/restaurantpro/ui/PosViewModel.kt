@@ -132,9 +132,15 @@ class PosViewModel(application: Application) : AndroidViewModel(application) {
     }
     fun remoteLogin(config: DeviceConfig, password: String, remember: Boolean = false) = perform("Conectado a la principal") {
         val stored = app.deviceStore.read()
-        remote.login(config.copy(pending = stored.pending, dark = stored.dark), password)
-        rememberLogin(config.mode, config.host, config.port, config.user, password, remember)
-        try { refreshRemote() } catch (e: Exception) { remote.logout(); throw e }
+        val connectionConfig = config.copy(pending = stored.pending, dark = stored.dark)
+        remote.login(connectionConfig, password, persistConnection = false)
+        try {
+            refreshRemote(connectionConfig)
+            rememberLogin(config.mode, config.host, config.port, config.user, password, remember)
+            // Commit the destination only after the complete login succeeds. On failure,
+            // keep both the existing connection and the current form (including its PIN).
+            app.deviceStore.save(connectionConfig)
+        } catch (e: Exception) { remote.logout(); throw e }
         actor.value = Actor(remote.userId, config.user, config.mode)
         polling?.cancel()
         polling = viewModelScope.launch(Dispatchers.IO) {
@@ -149,8 +155,8 @@ class PosViewModel(application: Application) : AndroidViewModel(application) {
             }
         }
     }
-    suspend fun refreshRemote() {
-        val config = app.deviceStore.read()
+    suspend fun refreshRemote(connectionConfig: DeviceConfig? = null) {
+        val config = connectionConfig ?: app.deviceStore.read()
         val menu = remote.request(config, JSONObject().put("action", "menu"))
         val products = menu.getJSONArray("products")
         remoteProducts.value = (0 until products.length()).map { products.getJSONObject(it).let { p -> Product(p.getLong("id"), p.getString("name"), Decimal.money(p.get("price").toString())) } }

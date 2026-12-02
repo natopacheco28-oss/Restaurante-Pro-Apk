@@ -36,14 +36,14 @@ class RemoteClient(private val store: DeviceStore, private val connector: LanCon
         private set
     var userId: Long = 0
         private set
-    suspend fun login(config: DeviceConfig, password: String) {
+    suspend fun login(config: DeviceConfig, password: String, persistConnection: Boolean = true) {
         logout()
         require(config.mode in setOf("mesero", "cocina") && config.port in 1024..65535)
         val reply = request(config, JSONObject().put("action", "login").put("role", config.mode).put("user", config.user).put("pin", password), false)
         sessionToken = reply.optString("session_token")
         require(sessionToken.isNotBlank()) { "La principal no entregó una sesión. Registra un usuario activo con este rol en Personal de la principal Android. El modo libre de las APK antiguas no permite entrar con este cliente." }
         userId = reply.getJSONObject("user").getLong("id")
-        store.save(config)
+        if (persistConnection) store.save(config)
     }
     fun logout() { sessionToken = ""; userId = 0 }
     suspend fun request(config: DeviceConfig, payload: JSONObject, authenticated: Boolean = true): JSONObject = withContext(Dispatchers.IO) {

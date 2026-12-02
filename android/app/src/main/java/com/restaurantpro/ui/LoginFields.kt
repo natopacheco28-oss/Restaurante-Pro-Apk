@@ -39,10 +39,14 @@ import kotlinx.coroutines.CancellationException
     Row(verticalAlignment = Alignment.CenterVertically) {
         Checkbox(rememberLogin, enabled = !busy && !loading, onCheckedChange = { checked ->
             if (checked) rememberLogin = true
-            else scope.launch {
+            else {
+                loading = true
+                scope.launch {
                 try { withContext(Dispatchers.IO) { forget() }; rememberLogin = false }
                 catch (e: CancellationException) { throw e }
                 catch (_: Exception) { error("No se pudo olvidar el acceso. Inténtalo de nuevo.") }
+                finally { loading = false }
+                }
             }
         })
         Text("Recordar usuario y contraseña")

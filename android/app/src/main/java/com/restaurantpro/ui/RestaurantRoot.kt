@@ -201,9 +201,11 @@ val destinations = listOf(
         OutlinedTextField(host,{host=it},enabled=!busy,label={Text("IP de la tableta principal")},modifier=Modifier.fillMaxWidth())
         OutlinedTextField(port,{port=it},enabled=!busy,label={Text("Puerto")},modifier=Modifier.fillMaxWidth())
         PasswordField(token,{token=it},"Token de red",modifier=Modifier.fillMaxWidth())
-        LoginFields(device.mode, host.trim(), port.toIntOrNull() ?: 5510, device.user, busy,
-            load = {vm.app.credentials.read(device.mode, host.trim(), port.toIntOrNull() ?: 5510)},
-            forget = {vm.app.credentials.forget(device.mode, host.trim(), port.toIntOrNull() ?: 5510)},
+        val selectedHost = host.trim()
+        val selectedPort = port.toIntOrNull() ?: 5510
+        LoginFields(device.mode, selectedHost, selectedPort, device.user, busy,
+            load = {vm.app.credentials.read(device.mode, selectedHost, selectedPort)},
+            forget = {vm.app.credentials.forget(device.mode, selectedHost, selectedPort)},
             error = {vm.notice.value = it},
             submit = {user, pin, remember -> vm.remoteLogin(device.copy(host=host.trim(),port=port.toIntOrNull()?:5510,token=token,user=user),pin,remember)})
         Text("Búsqueda automática mientras esta pantalla está abierta. Si hay varias principales, selecciona la de tu negocio. Si el router bloquea multicast, puedes introducir la IP manualmente.")

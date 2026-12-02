@@ -159,7 +159,7 @@ val destinations = listOf(
 @Composable fun LocalLogin(vm: PosViewModel, business: String) {
     val busy by vm.busy.collectAsStateWithLifecycle()
     Box(Modifier.fillMaxSize().background(Navy), contentAlignment = Alignment.Center) {
-        Panel(Modifier.widthIn(max = 460.dp).padding(20.dp)) {
+        Panel(Modifier.widthIn(max = 460.dp).padding(20.dp).verticalScroll(rememberScrollState())) {
             Text("RESTAURANT PRO",fontWeight = FontWeight.Bold,fontSize = 25.sp,color = MaterialTheme.colorScheme.primary)
             Text(business,style = MaterialTheme.typography.titleLarge)
             LoginFields("principal", initialUser = "admin", busy = busy,

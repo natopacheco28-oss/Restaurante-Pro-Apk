@@ -32,7 +32,10 @@ import kotlinx.coroutines.CancellationException
     }
     OutlinedTextField(user, {user = it}, enabled = !busy && !loading,
         label = { Text(if (mode == "principal") "Administrador" else "Usuario de $mode") }, modifier = Modifier.fillMaxWidth())
-    PasswordField(password, {password = it}, if (mode == "principal") "Clave local" else "PIN de usuario", modifier = Modifier.fillMaxWidth())
+    key(mode, host, port) {
+        PasswordField(password, {password = it}, if (mode == "principal") "Clave local" else "PIN de usuario",
+            modifier = Modifier.fillMaxWidth(), enabled = !busy && !loading)
+    }
     Row(verticalAlignment = Alignment.CenterVertically) {
         Checkbox(rememberLogin, enabled = !busy && !loading, onCheckedChange = { checked ->
             if (checked) rememberLogin = true
@@ -45,7 +48,7 @@ import kotlinx.coroutines.CancellationException
         Text("Recordar usuario y contraseña")
     }
     Text("Opcional: se guardan cifrados solo en este dispositivo después de un acceso válido. Quien use este equipo podrá entrar con ellos.", style = MaterialTheme.typography.bodySmall)
-    Button(enabled = !busy && !loading && user.isNotBlank() && password.isNotBlank(),
+    Button(enabled = !busy && !loading && user.isNotBlank() && (mode != "principal" || password.isNotBlank()),
         onClick = { submit(user, password, rememberLogin) }, modifier = Modifier.fillMaxWidth()) {
         Text(if (busy) "Conectando…" else if (mode == "principal") "Entrar a mi restaurante" else "Conectar e iniciar sesión")
     }

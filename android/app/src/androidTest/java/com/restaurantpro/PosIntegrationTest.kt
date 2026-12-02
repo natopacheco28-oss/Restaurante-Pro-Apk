@@ -203,6 +203,9 @@ class PosIntegrationTest {
             server.start(15532)
             val remote = RemoteClient(store, LanConnector { _, port -> Socket("127.0.0.1", port).apply {soTimeout = 10000} })
             val config = DeviceConfig(mode="mesero", host="192.168.44.8", port=server.status.value.port, token="test-network", user="Ana")
+            remote.login(config, "1234", persistConnection = false)
+            assertEquals(previous, store.read())
+            remote.logout()
             remote.login(config, "1234")
             assertEquals(1L, remote.userId)
             val firstSession = remote.sessionToken

@@ -19,9 +19,13 @@ object Passwords {
     }
     fun verify(password: String, encoded: String): Boolean = runCatching {
         val pieces = encoded.split(':')
+        require(pieces.size == 3)
         val iterations = pieces[0].toInt()
         require(iterations in 100000..1000000)
-        MessageDigest.isEqual(derive(password, Base64.getDecoder().decode(pieces[1]), iterations), Base64.getDecoder().decode(pieces[2]))
+        val salt = Base64.getDecoder().decode(pieces[1])
+        val expected = Base64.getDecoder().decode(pieces[2])
+        require(salt.size == 16 && expected.size == 32)
+        MessageDigest.isEqual(derive(password, salt, iterations), expected)
     }.getOrDefault(false)
     private fun derive(password: String, salt: ByteArray, iterations: Int): ByteArray {
         val key = PBEKeySpec(password.toCharArray(), salt, iterations, 256)
@@ -33,16 +37,16 @@ object Passwords {
 }
 
 /** Rate limiter uses monotonic time; PINs and tokens never go in an audit detail. */
-class LoginLimiter {
+class LoginLimiter(private val clock: () -> Long = { android.os.SystemClock.elapsedRealtime() }) {
     private val failures = mutableMapOf<String, Pair<Int, Long>>()
     @Synchronized fun check(key: String) {
         val until = failures[key]?.second ?: 0
-        require(android.os.SystemClock.elapsedRealtime() >= until) { "Demasiados intentos. Espera un minuto." }
+        require(clock() >= until) { "Demasiados intentos. Espera un minuto." }
     }
     @Synchronized fun failed(key: String) {
         if (failures.size > 2048) failures.clear()
         val count = (failures[key]?.first ?: 0) + 1
-        failures[key] = if (count >= 5) 0 to android.os.SystemClock.elapsedRealtime() + 60000 else count to 0
+        failures[key] = if (count >= 5) 0 to clock() + 60000 else count to 0
     }
     @Synchronized fun success(key: String) { failures.remove(key) }
 }

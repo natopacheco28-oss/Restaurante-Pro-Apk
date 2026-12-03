@@ -1,0 +1,124 @@
+```text
+Downloading https://services.gradle.org/distributions/gradle-8.9-bin.zip
+............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%.............100%
+
+Welcome to Gradle 8.9!
+
+Here are the highlights of this release:
+ - Enhanced Error and Warning Messages
+ - IDE Integration Improvements
+ - Daemon JVM Information
+
+For more details see https://docs.gradle.org/8.9/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+> Task :core:checkKotlinGradlePluginConfigurationErrors
+> Task :core:processResources NO-SOURCE
+> Task :core:processTestResources NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :core:compileKotlin
+> Task :core:compileJava NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :app:checkDebugAarMetadata
+> Task :core:jar
+> Task :app:generateDebugResValues
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :core:compileTestKotlin
+> Task :core:compileTestJava NO-SOURCE
+> Task :core:testClasses UP-TO-DATE
+> Task :app:mergeDebugResources
+> Task :core:test
+> Task :app:packageDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:parseDebugLocalResources
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :app:javaPreCompileDebug
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :app:javaPreCompileDebugUnitTest
+> Task :app:generateDebugAndroidTestResValues
+> Task :app:extractProguardFiles
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:desugarDebugFileDependencies
+> Task :app:processDebugResources
+> Task :app:checkDebugDuplicateClasses
+> Task :app:kspDebugKotlin
+> Task :app:mergeExtDexDebug
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugNativeLibs
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so.
+
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:buildKotlinToolingMetadata
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:generateReleaseResValues
+> Task :app:checkReleaseAarMetadata
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:generateReleaseResources
+> Task :app:packageReleaseResources
+> Task :app:parseReleaseLocalResources
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
+> Task :app:mergeReleaseResources
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :app:processReleaseManifestForPackage
+> Task :app:javaPreCompileRelease
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:mergeReleaseNativeLibs
+> Task :app:processReleaseResources
+
+> Task :app:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so.
+
+> Task :app:kspReleaseKotlin
+> Task :app:extractReleaseNativeSymbolTables
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:desugarReleaseFileDependencies
+> Task :app:mergeReleaseStartupProfile
+> Task :app:compileDebugKotlin
+e: file:///home/runner/work/Restaurante-Pro-Apk/Restaurante-Pro-Apk/android/app/src/main/java/com/restaurantpro/network/ProtocolHandler.kt:148:55 Unresolved reference: id
+e: file:///home/runner/work/Restaurante-Pro-Apk/Restaurante-Pro-Apk/android/app/src/main/java/com/restaurantpro/network/ProtocolHandler.kt:148:110 Unresolved reference: name
+e: file:///home/runner/work/Restaurante-Pro-Apk/Restaurante-Pro-Apk/android/app/src/main/java/com/restaurantpro/network/ProtocolHandler.kt:149:56 Unresolved reference: seats
+e: file:///home/runner/work/Restaurante-Pro-Apk/Restaurante-Pro-Apk/android/app/src/main/java/com/restaurantpro/network/ProtocolHandler.kt:149:159 Unresolved reference: active
+e: file:///home/runner/work/Restaurante-Pro-Apk/Restaurante-Pro-Apk/android/app/src/main/java/com/restaurantpro/network/ProtocolHandler.kt:150:42 Unresolved reference: createdAt
+e: file:///home/runner/work/Restaurante-Pro-Apk/Restaurante-Pro-Apk/android/app/src/main/java/com/restaurantpro/ui/SystemPages.kt:139:87 No value passed for parameter 'action'
+e: file:///home/runner/work/Restaurante-Pro-Apk/Restaurante-Pro-Apk/android/app/src/main/java/com/restaurantpro/ui/SystemPages.kt:139:234 Too many arguments for public abstract operator fun invoke(p1: ActionForm): Unit defined in kotlin.Function1
+e: file:///home/runner/work/Restaurante-Pro-Apk/Restaurante-Pro-Apk/android/app/src/main/java/com/restaurantpro/ui/SystemPages.kt:139:235 Cannot infer a type for this parameter. Please specify it explicitly.
+e: file:///home/runner/work/Restaurante-Pro-Apk/Restaurante-Pro-Apk/android/app/src/main/java/com/restaurantpro/ui/SystemPages.kt:139:282 Suspend function 'changePassword' should be called only from a coroutine or another suspend function
+
+> Task :app:compileReleaseKotlin
+> Task :app:mergeExtDexRelease
+
+> Task :app:compileReleaseKotlin FAILED
+e: file:///home/runner/work/Restaurante-Pro-Apk/Restaurante-Pro-Apk/android/app/src/main/java/com/restaurantpro/network/ProtocolHandler.kt:148:55 Unresolved reference: id
+e: file:///home/runner/work/Restaurante-Pro-Apk/Restaurante-Pro-Apk/android/app/src/main/java/com/restaurantpro/network/ProtocolHandler.kt:148:110 Unresolved reference: name
+e: file:///home/runner/work/Restaurante-Pro-Apk/Restaurante-Pro-Apk/android/app/src/main/java/com/restaurantpro/network/ProtocolHandler.kt:149:56 Unresolved reference: seats
+e: file:///home/runner/work/Restaurante-Pro-Apk/Restaurante-Pro-Apk/android/app/src/main/java/com/restaurantpro/network/ProtocolHandler.kt:149:159 Unresolved reference: active
+e: file:///home/runner/work/Restaurante-Pro-Apk/Restaurante-Pro-Apk/android/app/src/main/java/com/restaurantpro/network/ProtocolHandler.kt:150:42 Unresolved reference: createdAt
+e: file:///home/runner/work/Restaurante-Pro-Apk/Restaurante-Pro-Apk/android/app/src/main/java/com/restaurantpro/ui/SystemPages.kt:139:87 No value passed for parameter 'action'
+e: file:///home/runner/work/Restaurante-Pro-Apk/Restaurante-Pro-Apk/android/app/src/main/java/com/restaurantpro/ui/SystemPages.kt:139:234 Too many arguments for public abstract operator fun invoke(p1: ActionForm): Unit defined in kotlin.Function1
+e: file:///home/runner/work/Restaurante-Pro-Apk/Restaurante-Pro-Apk/android/app/src/main/java/com/restaurantpro/ui/SystemPages.kt:139:235 Cannot infer a type for this parameter. Please specify it explicitly.
+e: file:///home/runner/work/Restaurante-Pro-Apk/Restaurante-Pro-Apk/android/app/src/main/java/com/restaurantpro/ui/SystemPages.kt:139:282 Suspend function 'changePassword' should be called only from a coroutine or another suspend function
+
+> Task :app:compileDebugKotlin FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796230811466.json
+
+FAILURE: Build completed with 2 failures.

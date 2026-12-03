@@ -1,0 +1,255 @@
+```text
+
+--- android-sdk.log ---
+SDK esperado: /usr/local/lib/android/sdk
+yes: standard output: Broken pipe
+Loading package information...                                                  Loading local repository...                                                     [                                       ] 3% Loading local repository...        [                                       ] 3% Fetch remote repository...         [=                                      ] 3% Fetch remote repository...         [=                                      ] 4% Fetch remote repository...         [=                                      ] 5% Fetch remote repository...         [==                                     ] 5% Fetch remote repository...         [==                                     ] 6% Fetch remote repository...         [==                                     ] 7% Fetch remote repository...         [==                                     ] 7% Computing updates...               [===                                    ] 8% Computing updates...               [===                                    ] 10% Computing updates...              [=======================================] 100% Computing updates...             
+
+
+--- android-build.log ---
+test_blank_fingerprint_does_not_enable_production (test_apk_distribution.DistributionTests.test_blank_fingerprint_does_not_enable_production) ... ok
+test_different_key_is_not_an_update (test_apk_distribution.DistributionTests.test_different_key_is_not_an_update) ... ok
+test_new_application_id_is_not_an_update (test_apk_distribution.DistributionTests.test_new_application_id_is_not_an_update) ... ok
+test_public_certificate_fingerprint_normalized (test_apk_distribution.DistributionTests.test_public_certificate_fingerprint_normalized) ... ok
+test_same_code_cannot_be_delivered_as_upgrade (test_apk_distribution.DistributionTests.test_same_code_cannot_be_delivered_as_upgrade) ... ok
+test_same_key_and_increasing_version_are_updatable (test_apk_distribution.DistributionTests.test_same_key_and_increasing_version_are_updatable) ... ok
+test_version_file (test_apk_distribution.DistributionTests.test_version_file) ... ok
+test_visible_version_must_increase (test_apk_distribution.DistributionTests.test_visible_version_must_increase) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK
+Downloading https://services.gradle.org/distributions/gradle-8.9-bin.zip
+............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%.............100%
+
+Welcome to Gradle 8.9!
+
+Here are the highlights of this release:
+ - Enhanced Error and Warning Messages
+ - IDE Integration Improvements
+ - Daemon JVM Information
+
+For more details see https://docs.gradle.org/8.9/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+> Task :core:checkKotlinGradlePluginConfigurationErrors
+> Task :core:processResources NO-SOURCE
+> Task :core:processTestResources NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig
+> Task :core:compileKotlin
+> Task :core:compileJava NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :app:checkDebugAarMetadata
+> Task :core:jar
+> Task :app:generateDebugResValues
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :core:compileTestKotlin
+> Task :app:mergeDebugResources
+> Task :core:compileTestJava NO-SOURCE
+> Task :core:testClasses UP-TO-DATE
+> Task :app:parseDebugLocalResources
+> Task :core:test
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest
+> Task :app:processDebugManifestForPackage
+> Task :app:javaPreCompileDebug
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :app:generateDebugAndroidTestResValues
+> Task :app:extractProguardFiles
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:desugarDebugFileDependencies
+> Task :app:processDebugResources
+> Task :app:checkDebugDuplicateClasses
+> Task :app:kspDebugKotlin
+> Task :app:mergeExtDexDebug
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugNativeLibs
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so.
+
+> Task :app:buildKotlinToolingMetadata
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:generateReleaseBuildConfig
+> Task :app:checkReleaseAarMetadata
+> Task :app:generateReleaseResValues
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:generateReleaseResources
+> Task :app:packageReleaseResources
+> Task :app:parseReleaseLocalResources
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
+> Task :app:mergeReleaseResources
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :app:processReleaseManifestForPackage
+> Task :app:javaPreCompileRelease
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:mergeReleaseNativeLibs
+> Task :app:processReleaseResources
+
+> Task :app:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so.
+
+> Task :app:kspReleaseKotlin
+> Task :app:extractReleaseNativeSymbolTables
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:desugarReleaseFileDependencies
+> Task :app:mergeReleaseStartupProfile
+> Task :app:compileDebugKotlin
+> Task :app:compileReleaseKotlin
+> Task :app:mergeExtDexRelease
+
+> Task :app:compileDebugKotlin
+w: file:///home/runner/work/Restaurante-Pro-Apk/Restaurante-Pro-Apk/android/app/src/main/java/com/restaurantpro/network/LocalNetwork.kt:23:26 'getter for allNetworks: Array<(out) Network!>' is deprecated. Deprecated in Java
+w: file:///home/runner/work/Restaurante-Pro-Apk/Restaurante-Pro-Apk/android/app/src/main/java/com/restaurantpro/network/LocalNetwork.kt:44:35 Type mismatch: inferred type is String? but String was expected
+w: file:///home/runner/work/Restaurante-Pro-Apk/Restaurante-Pro-Apk/android/app/src/main/java/com/restaurantpro/network/WifiDiscovery.kt:37:111 'getter for host: InetAddress!' is deprecated. Deprecated in Java
+w: file:///home/runner/work/Restaurante-Pro-Apk/Restaurante-Pro-Apk/android/app/src/main/java/com/restaurantpro/ui/RestaurantRoot.kt:40:118 'ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong
+w: file:///home/runner/work/Restaurante-Pro-Apk/Restaurante-Pro-Apk/android/app/src/main/java/com/restaurantpro/ui/SystemPages.kt:150:44 Parameter 'data' is never used
+
+> Task :app:compileReleaseKotlin
+w: file:///home/runner/work/Restaurante-Pro-Apk/Restaurante-Pro-Apk/android/app/src/main/java/com/restaurantpro/network/LocalNetwork.kt:23:26 'getter for allNetworks: Array<(out) Network!>' is deprecated. Deprecated in Java
+w: file:///home/runner/work/Restaurante-Pro-Apk/Restaurante-Pro-Apk/android/app/src/main/java/com/restaurantpro/network/LocalNetwork.kt:44:35 Type mismatch: inferred type is String? but String was expected
+w: file:///home/runner/work/Restaurante-Pro-Apk/Restaurante-Pro-Apk/android/app/src/main/java/com/restaurantpro/network/WifiDiscovery.kt:37:111 'getter for host: InetAddress!' is deprecated. Deprecated in Java
+w: file:///home/runner/work/Restaurante-Pro-Apk/Restaurante-Pro-Apk/android/app/src/main/java/com/restaurantpro/ui/RestaurantRoot.kt:40:118 'ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong
+w: file:///home/runner/work/Restaurante-Pro-Apk/Restaurante-Pro-Apk/android/app/src/main/java/com/restaurantpro/ui/SystemPages.kt:150:44 Parameter 'data' is never used
+
+> Task :app:compileDebugJavaWithJavac
+> Task :app:processDebugJavaRes
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:generateDebugLintReportModel
+> Task :app:kspDebugUnitTestKotlin
+> Task :app:generateDebugAndroidTestLintModel
+> Task :app:generateDebugUnitTestLintModel
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes
+> Task :app:testDebugUnitTest
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:mergeDebugJavaResource
+> Task :app:mergeProjectDexDebug
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :app:compileReleaseJavaWithJavac
+> Task :app:generateReleaseLintVitalReportModel
+> Task :app:lintAnalyzeDebugUnitTest
+> Task :app:lintAnalyzeDebug
+> Task :app:dexBuilderRelease
+> Task :app:lintAnalyzeDebugAndroidTest
+> Task :app:mergeDexRelease
+> Task :app:mergeReleaseArtProfile
+> Task :app:mergeReleaseGlobalSynthetics
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:processReleaseJavaRes
+> Task :app:mergeReleaseJavaResource
+> Task :app:optimizeReleaseResources
+> Task :app:collectReleaseDependencies
+> Task :app:compileReleaseArtProfile
+> Task :app:sdkReleaseDependencyData
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:processDebugAndroidTestManifest
+> Task :app:generateDebugAndroidTestBuildConfig
+> Task :app:checkDebugAndroidTestAarMetadata
+> Task :app:mapDebugAndroidTestSourceSetPaths
+> Task :app:generateDebugAndroidTestResources
+> Task :app:mergeDebugAndroidTestResources
+> Task :app:processDebugAndroidTestResources
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:javaPreCompileDebugAndroidTest
+> Task :app:mergeDebugAndroidTestShaders
+> Task :app:compileDebugAndroidTestShaders NO-SOURCE
+> Task :app:generateDebugAndroidTestAssets UP-TO-DATE
+> Task :app:mergeDebugAndroidTestAssets
+> Task :app:compressDebugAndroidTestAssets
+> Task :app:desugarDebugAndroidTestFileDependencies
+> Task :app:checkDebugAndroidTestDuplicateClasses
+> Task :app:kspDebugAndroidTestKotlin
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:mergeExtDexDebugAndroidTest
+> Task :app:mergeLibDexDebugAndroidTest
+> Task :app:mergeDebugAndroidTestJniLibFolders
+> Task :app:mergeDebugAndroidTestNativeLibs NO-SOURCE
+> Task :app:stripDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :app:validateSigningDebugAndroidTest
+> Task :app:writeDebugAndroidTestSigningConfigVersions
+> Task :app:compileDebugAndroidTestKotlin
+> Task :app:compileDebugAndroidTestJavaWithJavac
+> Task :app:dexBuilderDebugAndroidTest
+> Task :app:mergeDebugAndroidTestGlobalSynthetics
+> Task :app:processDebugAndroidTestJavaRes
+> Task :app:mergeProjectDexDebugAndroidTest
+> Task :app:mergeDebugAndroidTestJavaResource
+> Task :app:packageDebugAndroidTest
+> Task :app:createDebugAndroidTestApkListingFileRedirect
+> Task :app:assembleDebugAndroidTest
+> Task :app:lintVitalReportRelease
+> Task :app:lintVitalRelease
+> Task :app:assembleRelease
+> Task :app:stageNamedApks
+
+> Task :app:lintReportDebug
+Wrote HTML report to file:///home/runner/work/Restaurante-Pro-Apk/Restaurante-Pro-Apk/android/app/build/reports/lint-results-debug.html
+
+> Task :app:lintDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796251721198.json
+
+BUILD SUCCESSFUL in 6m 20s
+139 actionable tasks: 139 executed
+{
+  "versionName": "1.0.3",
+  "versionCode": 10003,
+  "apks": [
+    {
+      "file": "RestaurantPro-Movil-v1.0.3-Pruebas.apk",
+      "package": "com.restaurantpro.android",
+      "versionCode": 10003,
+      "versionName": "1.0.3",
+      "debuggable": true,
+      "production": false,
+      "certificateSha256": "645adacb45343ee6b95e824fba6b56dc64ab519cdda73e1fc87333b1efd563af",
+      "sha256": "9eb3aedfcb069b1d0cda4b541d536a673c1ccf0c132a39b521774ad35b5dd439"
+    },
+    {
+      "file": "RestaurantPro-Movil-v1.0.3-SinFirmar.apk",
+      "package": "com.restaurantpro.android",
+      "versionCode": 10003,
+      "versionName": "1.0.3",
+      "debuggable": false,
+      "production": false,
+      "certificateSha256": null,
+      "sha256": "b6cdf9d912c3e20d6d30513d7ad207876ce3cd355a6270fdf676e4d2d220f0d2"
+    }
+  ]
+}
+
+```

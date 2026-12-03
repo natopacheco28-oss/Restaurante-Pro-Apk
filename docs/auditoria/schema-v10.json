@@ -1,0 +1,1922 @@
+{
+  "version": 10,
+  "migrations": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "tables": {
+    "alert_dismissals": {
+      "sql": "CREATE TABLE alert_dismissals (\n    id                 INTEGER PRIMARY KEY AUTOINCREMENT,\n    alert_key          TEXT NOT NULL UNIQUE,\n    kind               TEXT NOT NULL,\n    condition_snapshot TEXT,\n    dismissed_at       TEXT NOT NULL DEFAULT (datetime('now', 'localtime')),\n    snooze_until       TEXT\n)",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "alert_key",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "kind",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "condition_snapshot",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "dismissed_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "datetime('now', 'localtime')",
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "snooze_until",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "indices": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_alert_dismissals_1",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0
+        }
+      ]
+    },
+    "cash_sessions": {
+      "sql": "CREATE TABLE cash_sessions (\n    id           INTEGER PRIMARY KEY AUTOINCREMENT,\n    opened_at    TEXT NOT NULL DEFAULT (datetime('now', 'localtime')),\n    closed_at    TEXT,\n    initial_fund REAL NOT NULL DEFAULT 0,\n    counted      REAL,\n    expected     REAL,\n    difference   REAL,\n    status       TEXT NOT NULL DEFAULT 'abierta',\n    opened_by    TEXT,\n    closed_by    TEXT,\n    note         TEXT\n)",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "opened_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "datetime('now', 'localtime')",
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "closed_at",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "initial_fund",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "counted",
+          "type": "REAL",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "expected",
+          "type": "REAL",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "difference",
+          "type": "REAL",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "status",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "'abierta'",
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "opened_by",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "closed_by",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "note",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "indices": []
+    },
+    "categories": {
+      "sql": "CREATE TABLE categories (\n    id          INTEGER PRIMARY KEY AUTOINCREMENT,\n    name        TEXT    NOT NULL UNIQUE COLLATE NOCASE,\n    sort        INTEGER NOT NULL DEFAULT 0,\n    created_at  TEXT    NOT NULL DEFAULT (datetime('now', 'localtime'))\n)",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "name",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "sort",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "datetime('now', 'localtime')",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "indices": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_categories_1",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0
+        }
+      ]
+    },
+    "comandas": {
+      "sql": "CREATE TABLE comandas (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    folio      INTEGER NOT NULL UNIQUE,\n    waiter     TEXT    NOT NULL DEFAULT '',\n    table_name TEXT    NOT NULL DEFAULT '',\n    note       TEXT    NOT NULL DEFAULT '',\n    items      TEXT    NOT NULL DEFAULT '[]',\n    status     TEXT    NOT NULL DEFAULT 'pendiente'\n               CHECK (status IN ('pendiente','en_preparacion','lista','entregada','cancelada')),\n    device     TEXT    NOT NULL DEFAULT '',\n    created_at TEXT    NOT NULL DEFAULT (datetime('now', 'localtime')),\n    updated_at TEXT    NOT NULL DEFAULT (datetime('now', 'localtime'))\n, customer_id INTEGER REFERENCES customers(id), waiter_id INTEGER REFERENCES waiters(id), kitchen_id INTEGER REFERENCES waiters(id), kitchen_user TEXT NOT NULL DEFAULT '', created_by_id INTEGER, created_by_role TEXT NOT NULL DEFAULT '')",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "folio",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "waiter",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "''",
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "table_name",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "''",
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "note",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "''",
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "items",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "'[]'",
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "status",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "'pendiente'",
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "device",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "''",
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "datetime('now', 'localtime')",
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "updated_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "datetime('now', 'localtime')",
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "customer_id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 11,
+          "name": "waiter_id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 12,
+          "name": "kitchen_id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 13,
+          "name": "kitchen_user",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "''",
+          "pk": 0
+        },
+        {
+          "cid": 14,
+          "name": "created_by_id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 15,
+          "name": "created_by_role",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "''",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "waiters",
+          "from": "kitchen_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "waiters",
+          "from": "waiter_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 2,
+          "seq": 0,
+          "table": "customers",
+          "from": "customer_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indices": [
+        {
+          "seq": 0,
+          "name": "idx_comandas_created_by",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        },
+        {
+          "seq": 1,
+          "name": "idx_comandas_kitchen",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        },
+        {
+          "seq": 2,
+          "name": "idx_comandas_waiter",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        },
+        {
+          "seq": 3,
+          "name": "idx_comandas_status",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        },
+        {
+          "seq": 4,
+          "name": "sqlite_autoindex_comandas_1",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0
+        }
+      ]
+    },
+    "customer_points": {
+      "sql": "CREATE TABLE customer_points (\n    id          INTEGER PRIMARY KEY AUTOINCREMENT,\n    customer_id INTEGER NOT NULL REFERENCES customers(id) ON DELETE CASCADE,\n    sale_id     INTEGER REFERENCES sales(id) ON DELETE SET NULL,\n    delta       INTEGER NOT NULL,\n    balance     INTEGER NOT NULL,\n    concept     TEXT    NOT NULL DEFAULT '',\n    created_at  TEXT    NOT NULL DEFAULT (datetime('now', 'localtime'))\n)",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "customer_id",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "sale_id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "delta",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "balance",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "concept",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "''",
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "datetime('now', 'localtime')",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "sales",
+          "from": "sale_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "SET NULL",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "customers",
+          "from": "customer_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        }
+      ],
+      "indices": [
+        {
+          "seq": 0,
+          "name": "idx_customer_points",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        }
+      ]
+    },
+    "customers": {
+      "sql": "CREATE TABLE customers (\n    id           INTEGER PRIMARY KEY AUTOINCREMENT,\n    name         TEXT    NOT NULL,\n    phone        TEXT    NOT NULL DEFAULT '',\n    notes        TEXT    NOT NULL DEFAULT '',\n    points       INTEGER NOT NULL DEFAULT 0,\n    earned_total INTEGER NOT NULL DEFAULT 0,\n    active       INTEGER NOT NULL DEFAULT 1,\n    created_at   TEXT    NOT NULL DEFAULT (datetime('now', 'localtime'))\n)",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "name",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "phone",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "''",
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "notes",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "''",
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "points",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "earned_total",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "active",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "1",
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "datetime('now', 'localtime')",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "indices": [
+        {
+          "seq": 0,
+          "name": "idx_customers_name",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        },
+        {
+          "seq": 1,
+          "name": "idx_customers_phone",
+          "unique": 1,
+          "origin": "c",
+          "partial": 1
+        }
+      ]
+    },
+    "dining_tables": {
+      "sql": "CREATE TABLE dining_tables (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    name       TEXT    NOT NULL UNIQUE COLLATE NOCASE,\n    seats      INTEGER NOT NULL DEFAULT 4,\n    active     INTEGER NOT NULL DEFAULT 1,\n    created_at TEXT    NOT NULL DEFAULT (datetime('now', 'localtime'))\n)",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "name",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "seats",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "4",
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "active",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "1",
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "datetime('now', 'localtime')",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "indices": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_dining_tables_1",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0
+        }
+      ]
+    },
+    "expenses": {
+      "sql": "CREATE TABLE expenses (\n    id          INTEGER PRIMARY KEY AUTOINCREMENT,\n    date        TEXT    NOT NULL DEFAULT (date('now', 'localtime')),\n    concept     TEXT    NOT NULL,\n    category    TEXT    NOT NULL DEFAULT 'Otros',\n    amount      REAL    NOT NULL CHECK (amount > 0),\n    method      TEXT    NOT NULL DEFAULT 'efectivo',\n    supplier_id INTEGER REFERENCES suppliers(id) ON DELETE SET NULL,\n    notes       TEXT    NOT NULL DEFAULT '',\n    created_at  TEXT    NOT NULL DEFAULT (datetime('now', 'localtime'))\n)",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "date",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "date('now', 'localtime')",
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "concept",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "category",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "'Otros'",
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "amount",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "method",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "'efectivo'",
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "supplier_id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "notes",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "''",
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "datetime('now', 'localtime')",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "suppliers",
+          "from": "supplier_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "SET NULL",
+          "match": "NONE"
+        }
+      ],
+      "indices": [
+        {
+          "seq": 0,
+          "name": "idx_expenses_date",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        }
+      ]
+    },
+    "ingredients": {
+      "sql": "CREATE TABLE ingredients (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    name       TEXT    NOT NULL UNIQUE COLLATE NOCASE,\n    unit       TEXT    NOT NULL DEFAULT 'pza',\n    stock      REAL    NOT NULL DEFAULT 0,\n    min_stock  REAL    NOT NULL DEFAULT 0,\n    cost       REAL    NOT NULL DEFAULT 0,\n    updated_at TEXT    NOT NULL DEFAULT (datetime('now', 'localtime'))\n, ideal_stock REAL NOT NULL DEFAULT 0, warning_days INTEGER NOT NULL DEFAULT 0, supplier TEXT NOT NULL DEFAULT '', itype TEXT NOT NULL DEFAULT '')",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "name",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "unit",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "'pza'",
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "stock",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "min_stock",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "cost",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "updated_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "datetime('now', 'localtime')",
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "ideal_stock",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "warning_days",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "supplier",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "''",
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "itype",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "''",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "indices": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_ingredients_1",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0
+        }
+      ]
+    },
+    "lots": {
+      "sql": "CREATE TABLE lots (\n    id              INTEGER PRIMARY KEY AUTOINCREMENT,\n    ingredient_id   INTEGER NOT NULL REFERENCES ingredients(id) ON DELETE CASCADE,\n    lot_number      TEXT    NOT NULL DEFAULT '',\n    expiration_date TEXT,                     -- 'YYYY-MM-DD' (NULL = sin caducidad)\n    quantity        REAL    NOT NULL DEFAULT 0,\n    entry_date      TEXT    NOT NULL DEFAULT (datetime('now', 'localtime')),\n    unit_cost       REAL    NOT NULL DEFAULT 0,\n    supplier        TEXT,\n    movement_id     INTEGER REFERENCES movements(id) ON DELETE SET NULL\n)",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "ingredient_id",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "lot_number",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "''",
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "expiration_date",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "quantity",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "entry_date",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "datetime('now', 'localtime')",
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "unit_cost",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "supplier",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "movement_id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "movements",
+          "from": "movement_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "SET NULL",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "ingredients",
+          "from": "ingredient_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        }
+      ],
+      "indices": [
+        {
+          "seq": 0,
+          "name": "idx_lots_expiration",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        },
+        {
+          "seq": 1,
+          "name": "idx_lots_ingredient",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        }
+      ]
+    },
+    "movements": {
+      "sql": "CREATE TABLE movements (\n    id            INTEGER PRIMARY KEY AUTOINCREMENT,\n    datetime      TEXT    NOT NULL DEFAULT (datetime('now', 'localtime')),\n    ingredient_id INTEGER NOT NULL REFERENCES ingredients(id) ON DELETE CASCADE,\n    type          TEXT    NOT NULL,           -- entrada | salida | venta | ajuste\n    quantity      REAL    NOT NULL,           -- con signo (+ entra / − sale)\n    stock_after   REAL    NOT NULL,           -- stock resultante (auditoría)\n    unit_cost     REAL,\n    note          TEXT,\n    sale_id       INTEGER REFERENCES sales(id) ON DELETE SET NULL\n, lot_id INTEGER REFERENCES lots(id) ON DELETE SET NULL, supplier TEXT, user TEXT, reason TEXT)",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "datetime",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "datetime('now', 'localtime')",
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "ingredient_id",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "type",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "quantity",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "stock_after",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "unit_cost",
+          "type": "REAL",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "note",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "sale_id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "lot_id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "supplier",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 11,
+          "name": "user",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 12,
+          "name": "reason",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "lots",
+          "from": "lot_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "SET NULL",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "sales",
+          "from": "sale_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "SET NULL",
+          "match": "NONE"
+        },
+        {
+          "id": 2,
+          "seq": 0,
+          "table": "ingredients",
+          "from": "ingredient_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        }
+      ],
+      "indices": [
+        {
+          "seq": 0,
+          "name": "idx_movements_type",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        },
+        {
+          "seq": 1,
+          "name": "idx_movements_lot",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        },
+        {
+          "seq": 2,
+          "name": "idx_movements_datetime",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        },
+        {
+          "seq": 3,
+          "name": "idx_movements_ing",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        }
+      ]
+    },
+    "products": {
+      "sql": "CREATE TABLE products (\n    id          INTEGER PRIMARY KEY AUTOINCREMENT,\n    category_id INTEGER REFERENCES categories(id) ON DELETE SET NULL,\n    name        TEXT    NOT NULL UNIQUE COLLATE NOCASE,\n    price       REAL    NOT NULL CHECK (price >= 0),\n    image       TEXT,\n    available   INTEGER NOT NULL DEFAULT 1,\n    created_at  TEXT    NOT NULL DEFAULT (datetime('now', 'localtime')),\n    updated_at  TEXT    NOT NULL DEFAULT (datetime('now', 'localtime'))\n)",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "category_id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "name",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "price",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "image",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "available",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "1",
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "datetime('now', 'localtime')",
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "updated_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "datetime('now', 'localtime')",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "categories",
+          "from": "category_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "SET NULL",
+          "match": "NONE"
+        }
+      ],
+      "indices": [
+        {
+          "seq": 0,
+          "name": "idx_products_category",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        },
+        {
+          "seq": 1,
+          "name": "sqlite_autoindex_products_1",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0
+        }
+      ]
+    },
+    "recipes": {
+      "sql": "CREATE TABLE recipes (\n    product_id    INTEGER NOT NULL REFERENCES products(id)    ON DELETE CASCADE,\n    ingredient_id INTEGER NOT NULL REFERENCES ingredients(id) ON DELETE CASCADE,\n    quantity      REAL    NOT NULL CHECK (quantity > 0),\n    PRIMARY KEY (product_id, ingredient_id)\n)",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "product_id",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "ingredient_id",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "quantity",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "ingredients",
+          "from": "ingredient_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "products",
+          "from": "product_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        }
+      ],
+      "indices": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_recipes_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0
+        }
+      ]
+    },
+    "sale_items": {
+      "sql": "CREATE TABLE sale_items (\n    id           INTEGER PRIMARY KEY AUTOINCREMENT,\n    sale_id      INTEGER NOT NULL REFERENCES sales(id) ON DELETE CASCADE,\n    product_id   INTEGER REFERENCES products(id) ON DELETE SET NULL,\n    product_name TEXT    NOT NULL,\n    unit_price   REAL    NOT NULL,\n    quantity     REAL    NOT NULL DEFAULT 1,\n    note         TEXT,                        -- ej. \"sin cebolla\"\n    line_total   REAL    NOT NULL\n)",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "sale_id",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "product_id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "product_name",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "unit_price",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "quantity",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": "1",
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "note",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "line_total",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "products",
+          "from": "product_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "SET NULL",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "sales",
+          "from": "sale_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        }
+      ],
+      "indices": [
+        {
+          "seq": 0,
+          "name": "idx_sale_items_sale",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        }
+      ]
+    },
+    "sales": {
+      "sql": "CREATE TABLE sales (\n    id              INTEGER PRIMARY KEY AUTOINCREMENT,\n    folio           INTEGER NOT NULL UNIQUE,\n    datetime        TEXT    NOT NULL DEFAULT (datetime('now', 'localtime')),\n    order_type      TEXT    NOT NULL,           -- mesa | llevar | domicilio\n    payment_method  TEXT    NOT NULL,           -- efectivo | tarjeta | transferencia\n    subtotal        REAL    NOT NULL,\n    discount        REAL    NOT NULL DEFAULT 0,\n    tax             REAL    NOT NULL DEFAULT 0,\n    tip             REAL    NOT NULL DEFAULT 0,\n    total           REAL    NOT NULL,\n    paid            REAL    NOT NULL DEFAULT 0,\n    change          REAL    NOT NULL DEFAULT 0,\n    waiter          TEXT,\n    customer        TEXT,\n    cashier         TEXT,\n    note            TEXT,\n    cash_session_id INTEGER REFERENCES cash_sessions(id) ON DELETE SET NULL\n, customer_id INTEGER REFERENCES customers(id), points_earned INTEGER NOT NULL DEFAULT 0, points_balance INTEGER NOT NULL DEFAULT 0)",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "folio",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "datetime",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "datetime('now', 'localtime')",
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "order_type",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "payment_method",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "subtotal",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "discount",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "tax",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "tip",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "total",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "paid",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        },
+        {
+          "cid": 11,
+          "name": "change",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        },
+        {
+          "cid": 12,
+          "name": "waiter",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 13,
+          "name": "customer",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 14,
+          "name": "cashier",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 15,
+          "name": "note",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 16,
+          "name": "cash_session_id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 17,
+          "name": "customer_id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 18,
+          "name": "points_earned",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        },
+        {
+          "cid": 19,
+          "name": "points_balance",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "customers",
+          "from": "customer_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "cash_sessions",
+          "from": "cash_session_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "SET NULL",
+          "match": "NONE"
+        }
+      ],
+      "indices": [
+        {
+          "seq": 0,
+          "name": "idx_sales_session",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        },
+        {
+          "seq": 1,
+          "name": "idx_sales_datetime",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        },
+        {
+          "seq": 2,
+          "name": "sqlite_autoindex_sales_1",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0
+        }
+      ]
+    },
+    "shopping_list_items": {
+      "sql": "CREATE TABLE shopping_list_items (\n    id             INTEGER PRIMARY KEY AUTOINCREMENT,\n    list_id        INTEGER NOT NULL REFERENCES shopping_lists(id) ON DELETE CASCADE,\n    ingredient_id  INTEGER REFERENCES ingredients(id) ON DELETE SET NULL,\n    name           TEXT    NOT NULL,\n    quantity       REAL    NOT NULL DEFAULT 0 CHECK (quantity >= 0),\n    unit           TEXT    NOT NULL DEFAULT 'pza',\n    estimated_cost REAL    NOT NULL DEFAULT 0,\n    supplier       TEXT,\n    checked        INTEGER NOT NULL DEFAULT 1\n)",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "list_id",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "ingredient_id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "name",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "quantity",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "unit",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "'pza'",
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "estimated_cost",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "supplier",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "checked",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "1",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "ingredients",
+          "from": "ingredient_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "SET NULL",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "shopping_lists",
+          "from": "list_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        }
+      ],
+      "indices": [
+        {
+          "seq": 0,
+          "name": "idx_slist_items",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        }
+      ]
+    },
+    "shopping_lists": {
+      "sql": "CREATE TABLE shopping_lists (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    datetime   TEXT NOT NULL DEFAULT (datetime('now', 'localtime')),\n    status     TEXT NOT NULL DEFAULT 'pendiente',\n    note       TEXT\n)",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "datetime",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "datetime('now', 'localtime')",
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "status",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "'pendiente'",
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "note",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "indices": []
+    },
+    "suppliers": {
+      "sql": "CREATE TABLE suppliers (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    name       TEXT    NOT NULL UNIQUE COLLATE NOCASE,\n    contact    TEXT    NOT NULL DEFAULT '',\n    phone      TEXT    NOT NULL DEFAULT '',\n    email      TEXT    NOT NULL DEFAULT '',\n    category   TEXT    NOT NULL DEFAULT '',\n    notes      TEXT    NOT NULL DEFAULT '',\n    active     INTEGER NOT NULL DEFAULT 1,\n    created_at TEXT    NOT NULL DEFAULT (datetime('now', 'localtime'))\n)",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "name",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "contact",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "''",
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "phone",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "''",
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "email",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "''",
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "category",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "''",
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "notes",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "''",
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "active",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "1",
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "datetime('now', 'localtime')",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "indices": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_suppliers_1",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0
+        }
+      ]
+    },
+    "waiters": {
+      "sql": "CREATE TABLE waiters (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    name       TEXT    NOT NULL UNIQUE COLLATE NOCASE,\n    pin_hash   TEXT    NOT NULL DEFAULT '',\n    pin_salt   TEXT    NOT NULL DEFAULT '',\n    active     INTEGER NOT NULL DEFAULT 1,\n    created_at TEXT    NOT NULL DEFAULT (datetime('now', 'localtime'))\n, role TEXT NOT NULL DEFAULT 'mesero')",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "name",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "pin_hash",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "''",
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "pin_salt",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "''",
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "active",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "1",
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "datetime('now', 'localtime')",
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "role",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "'mesero'",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "indices": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_waiters_1",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0
+        }
+      ]
+    }
+  },
+  "integrity_check": [
+    {
+      "integrity_check": "ok"
+    }
+  ],
+  "foreign_key_check": []
+}

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="5" failures="0" skipped="0" tests="5" time="1.344" timestamp="2026-12-02T16:25:39.841772+00:00" hostname="e2b.local"><testcase classname="" name="tests.test_bridge" time="0.000"><error message="collection failure">ImportError while importing test module '/home/user/Restaurante-Pro-Apk/.audit-source/windows/tests/test_bridge.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_bridge.py:12: in &lt;module&gt;
+    from app.bridge.controllers import (
+app/bridge/__init__.py:17: in &lt;module&gt;
+    from app.bridge.registry import install
+app/bridge/registry.py:4: in &lt;module&gt;
+    from app.bridge.controllers import Bridge, install
+app/bridge/controllers.py:14: in &lt;module&gt;
+    from PySide6.QtGui import QGuiApplication
+E   ImportError: libGL.so.1: cannot open shared object file: No such file or directory</error></testcase><testcase classname="" name="tests.test_business" time="0.000"><error message="collection failure">ImportError while importing test module '/home/user/Restaurante-Pro-Apk/.audit-source/windows/tests/test_business.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_business.py:7: in &lt;module&gt;
+    from app.bridge.controllers import PosController, SettingsController
+app/bridge/__init__.py:17: in &lt;module&gt;
+    from app.bridge.registry import install
+app/bridge/registry.py:4: in &lt;module&gt;
+    from app.bridge.controllers import Bridge, install
+app/bridge/controllers.py:14: in &lt;module&gt;
+    from PySide6.QtGui import QGuiApplication
+E   ImportError: libGL.so.1: cannot open shared object file: No such file or directory</error></testcase><testcase classname="" name="tests.test_cobro_comanda" time="0.000"><error message="collection failure">ImportError while importing test module '/home/user/Restaurante-Pro-Apk/.audit-source/windows/tests/test_cobro_comanda.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_cobro_comanda.py:13: in &lt;module&gt;
+    from app.bridge.controllers import PosController
+app/bridge/__init__.py:17: in &lt;module&gt;
+    from app.bridge.registry import install
+app/bridge/registry.py:4: in &lt;module&gt;
+    from app.bridge.controllers import Bridge, install
+app/bridge/controllers.py:14: in &lt;module&gt;
+    from PySide6.QtGui import QGuiApplication
+E   ImportError: libGL.so.1: cannot open shared object file: No such file or directory</error></testcase><testcase classname="" name="tests.test_licensing_controller" time="0.000"><error message="collection failure">ImportError while importing test module '/home/user/Restaurante-Pro-Apk/.audit-source/windows/tests/test_licensing_controller.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_licensing_controller.py:6: in &lt;module&gt;
+    from app.bridge.controllers import LicensingController
+app/bridge/__init__.py:17: in &lt;module&gt;
+    from app.bridge.registry import install
+app/bridge/registry.py:4: in &lt;module&gt;
+    from app.bridge.controllers import Bridge, install
+app/bridge/controllers.py:14: in &lt;module&gt;
+    from PySide6.QtGui import QGuiApplication
+E   ImportError: libGL.so.1: cannot open shared object file: No such file or directory</error></testcase><testcase classname="" name="tests.test_ui_signals" time="0.000"><error message="collection failure">ImportError while importing test module '/home/user/Restaurante-Pro-Apk/.audit-source/windows/tests/test_ui_signals.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ui_signals.py:17: in &lt;module&gt;
+    from PySide6.QtWidgets import QStackedWidget, QWidget
+E   ImportError: libGL.so.1: cannot open shared object file: No such file or directory</error></testcase></testsuite></testsuites>

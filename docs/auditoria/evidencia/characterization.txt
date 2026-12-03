@@ -1,0 +1,8 @@
+.................................xxxxx                                   [100%]
+=========================== short test summary info ============================
+XFAIL tests/audit/test_reference.py::test_required_operation_idempotency - AUD-01: new_comanda ignora operation_id; el legado no garantiza deduplicación
+XFAIL tests/audit/test_reference.py::test_required_loyalty_failure_rolls_back_sale - AUD-02: puntos se aplican DESPUÉS del COMMIT de venta
+XFAIL tests/audit/test_reference.py::test_required_backup_includes_committed_wal - AUD-03: copy2 de .db abierto no incorpora el WAL
+XFAIL tests/audit/test_reference.py::test_required_proof_of_identity - AUD-04: sesión declarada no autentica identidad ni autoriza acciones por rol
+XFAIL tests/audit/test_reference.py::test_required_concurrent_comanda_returns_own_id - AUD-05: MAX(id) fuera del lock de creación puede devolver la comanda ajena
+33 passed, 5 xfailed in 1.18s

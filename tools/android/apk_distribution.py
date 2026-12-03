@@ -71,7 +71,7 @@ def verify_distribution(root: Path) -> dict:
     directory = root / "app/build/distributions"
     permanent = bool(os.environ.get("ANDROID_KEYSTORE_PATH"))
     files = []
-    for suffix, production in [("-Pruebas", False), ("" if permanent else "-SinFirmar", permanent)]:
+    for suffix, production in [("-Pruebas", False), ("-Oficial" if permanent else "-SinFirmar", permanent)]:
         apk = directory / f"RestaurantPro-Movil-v{name}{suffix}.apk"
         data = metadata(apk)
         if (data["package"], data["versionName"], data["versionCode"]) != (PACKAGE, name, code):

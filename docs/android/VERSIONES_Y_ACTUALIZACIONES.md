@@ -2,9 +2,13 @@
 
 Fecha: 2026-12-02. Primera versión con esta política: **v1.0.1**, `versionCode=10001`.
 
-## Última evaluación v1.0.3
+## Distribución actual v1.0.4 Oficial
 
-La versión actual es **v1.0.3 / 10003**. [Inicio directo en tabletas de meseros y cocina](INICIO_DIRECTO_PERSONAL.md) documenta descarga, pruebas e incompatibilidad de la firma temporal con v1.0.2. La mejora del cliente no requiere reinstalar la principal v1.0.2.
+**Firma permanente del propietario configurada y verificada.** [Descarga, huella fijada, controles y evidencia](FIRMA_OFICIAL.md). El instalador es `RestaurantPro-Movil-v1.0.4-Oficial.apk`, código 10004. Los avisos de firma pendiente/403 de este documento describen el estado histórico de las evaluaciones; la compilación ahora consume correctamente los Secrets suministrados por el propietario. No cambia la incompatibilidad de firma con binarios históricos ya instalados.
+
+## Evaluación previa v1.0.3
+
+La evaluación anterior es **v1.0.3 / 10003**. [Inicio directo en tabletas de meseros y cocina](INICIO_DIRECTO_PERSONAL.md) documenta descarga, pruebas e incompatibilidad de la firma temporal con v1.0.2. La mejora del cliente no requiere reinstalar la principal v1.0.2.
 
 ## Evaluación previa v1.0.2
 

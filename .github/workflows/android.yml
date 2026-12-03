@@ -86,7 +86,8 @@ jobs:
         with:
           script: |
             await require(process.env.GITHUB_WORKSPACE + '/.github/scripts/android-diagnostics.cjs')({github, context, stage: 'build'});
-      - name: APK de evaluación con nombre y versión
+      - name: APK interna de evaluación (solo sin firma permanente)
+        if: steps.signing.outputs.enabled != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: RestaurantPro-Movil-v${{ steps.version.outputs.name }}-Pruebas
@@ -98,9 +99,9 @@ jobs:
         if: steps.signing.outputs.enabled == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: RestaurantPro-Movil-v${{ steps.version.outputs.name }}
+          name: RestaurantPro-Movil-v${{ steps.version.outputs.name }}-Oficial
           path: |
-            android/app/build/distributions/RestaurantPro-Movil-v${{ steps.version.outputs.name }}.apk
+            android/app/build/distributions/RestaurantPro-Movil-v${{ steps.version.outputs.name }}-Oficial.apk
             android/app/build/distributions/delivery.json
           if-no-files-found: error
       - name: Resultados y esquemas Room
@@ -175,7 +176,7 @@ jobs:
           test "$GITHUB_REF_NAME" = "android-v${{ needs.build.outputs.version_name }}"
       - uses: actions/download-artifact@v4
         with:
-          name: RestaurantPro-Movil-v${{ needs.build.outputs.version_name }}
+          name: RestaurantPro-Movil-v${{ needs.build.outputs.version_name }}-Oficial
           path: release-apk
       - name: Publicar release firmado solo después de pruebas
         env:

@@ -1,19 +1,18 @@
 # Guía de prueba de la APK Android
 
-**Solo entorno de evaluación. No introducir todavía datos de un restaurante real.**
-La compilación debug no es una release comercial firmada ni una certificación de periféricos.
+**La descarga actual es v1.0.4 Oficial, release firmado por el propietario y sin depuración.** No supone certificación de periféricos ni producto comercial completo: validar y respaldar antes de usar datos reales. [Firma y transición segura](FIRMA_OFICIAL.md).
 
 ## 1. Descargar e instalar
 
 1. Abre el run de GitHub enlazado en [ESTADO.md](ESTADO.md).
-2. En **Artifacts**, descarga `RestaurantPro-Movil-v1.0.3-Pruebas` y extrae `RestaurantPro-Movil-v1.0.3-Pruebas.apk`.
+2. En **Artifacts**, descarga `RestaurantPro-Movil-v1.0.4-Oficial` y extrae `RestaurantPro-Movil-v1.0.4-Oficial.apk`.
 3. Copia la APK a una tableta/teléfono Android 8.0 o superior (API 26+).
-4. Autoriza temporalmente instalar desde la aplicación de archivos que utilices e instala. También puedes usar `adb install -r RestaurantPro-Movil-v1.0.3-Pruebas.apk` desde un equipo de desarrollo.
+4. Autoriza temporalmente instalar desde la aplicación de archivos que utilices e instala. También puedes usar `adb install -r RestaurantPro-Movil-v1.0.4-Oficial.apk` desde un equipo de desarrollo.
 5. Revoca después el permiso de instalar aplicaciones desconocidas. No desinstales una instalación con datos que necesites conservar sin exportar antes su respaldo.
 
 La APK sin firma no se publica como instalador. Mantener una misma firma es necesario para actualizar conservando los datos. La APK `-Pruebas` utiliza firma de evaluación y no debe utilizarse para distribución comercial. **No desinstales si Android rechaza la actualización por firma diferente.** Consulta la [política de versiones y transición segura](VERSIONES_Y_ACTUALIZACIONES.md).
 
-Comprueba **Créditos y versión** en el acceso, asistente o barra superior: v1.0.3, «Creada por nathanael Pacheco» y «Contacto: 986 110 7921».
+Comprueba **Créditos y versión** en el acceso, asistente o barra superior: v1.0.4, «Creada por nathanael Pacheco» y «Contacto: 986 110 7921».
 
 ## 2. Configurar la principal sin Windows
 

@@ -5,6 +5,10 @@ Aplicación Kotlin/Compose en [`android/`](android), con datos SQLite propios y 
 > **En desarrollo y validación. No se ha certificado como producto comercial completo.**
 > Hay implementación de POS, administración, inventario, red local, respaldos e impresión; tener código no demuestra equivalencia funcional ni compatibilidad con equipos reales. El estado verificable está en [Estado y pruebas](docs/android/ESTADO.md).
 
+## APK oficial firmada
+
+[Descargar **Restaurant Pro Móvil v1.0.4 Oficial**](https://github.com/natopacheco28-oss/Restaurante-Pro-Apk/actions/runs/47002595956/artifacts/15670417177). Firma permanente del propietario verificada y variante sin depuración. [Firma, pruebas y transición desde APK anteriores](docs/android/FIRMA_OFICIAL.md). No se puede reemplazar directamente una APK histórica con certificado diferente; conservar datos/pendientes hasta completar una transición respaldada.
+
 ## Código y documentación
 
 - [Arquitectura, construcción y límites Android](docs/android/ARQUITECTURA.md).

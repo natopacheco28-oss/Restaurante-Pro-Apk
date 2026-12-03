@@ -1,3 +1,5 @@
 # Public SHA-256 fingerprint of the permanent production signing certificate.
 # Set once after generating/importing the owner's key; never put a private key here.
 # Production packaging refuses to proceed until a 64-hex-digit fingerprint is pinned.
+
+9edcc06f1d002e3540893bfe8aa591407daca9a063f67a4328140a09df891d42

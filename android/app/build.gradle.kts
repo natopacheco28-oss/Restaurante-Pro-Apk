@@ -81,6 +81,6 @@ tasks.register<Sync>("stageNamedApks") {
     }
     from(layout.buildDirectory.dir("outputs/apk/release")) {
         include("*.apk")
-        rename { "RestaurantPro-Movil-v$releaseName${if (permanentSigning) "" else "-SinFirmar"}.apk" }
+        rename { "RestaurantPro-Movil-v$releaseName${if (permanentSigning) "-Oficial" else "-SinFirmar"}.apk" }
     }
 }

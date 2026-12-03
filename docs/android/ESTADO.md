@@ -2,7 +2,20 @@
 
 Actualizado: 2026-12-02. Implementación parcial; **no es entrega comercial completa**.
 
-## Entrega v1.0.3 — inicio directo en tabletas compartidas
+## Entrega v1.0.4 Oficial — firma permanente verificada
+
+[Descargar **RestaurantPro-Movil-v1.0.4-Oficial**](https://github.com/natopacheco28-oss/Restaurante-Pro-Apk/actions/runs/47002595956/artifacts/15670417177). Extraer `RestaurantPro-Movil-v1.0.4-Oficial.apk`; el JSON adjunto es metadato técnico, no respaldo.
+
+- Paquete `com.restaurantpro.android`, versión `1.0.4`, código `10004`. Sin cambios funcionales respecto a v1.0.3: se añade política de firma permanente y nombre Oficial.
+- Certificado proporcionado por el propietario, fijado y comprobado con `apksigner`: `9edcc06f1d002e3540893bfe8aa591407daca9a063f67a4328140a09df891d42`. La firma ya no está pendiente; los avisos siguientes son históricos.
+- Release firmado **sin depuración**, `production=true`. No se publicó el instalador de pruebas junto a esta entrega.
+- [CI aprobado](https://github.com/natopacheco28-oss/Restaurante-Pro-Apk/actions/runs/47002595956): build/lint, **33 JVM + 8 Python**, suite debug API 30 **30 aprobados, 0 fallos y 1 omitido intencional**; reemplazo de referencia reconstruida con misma clave de tests también aprobado. Las pruebas en dispositivo son de la variante debug, no instalación del release firmado en hardware.
+- La primera instalación oficial no puede reemplazar APK históricas firmadas con otra clave. Desde esta clave permanente, conservarla para futuras actualizaciones con versión creciente y migraciones compatibles.
+- [Guía y evidencia de firma oficial](FIRMA_OFICIAL.md). No desinstalar instalaciones con datos/pedidos sin respaldo/conciliación. No implica certificación comercial completa ni hardware físico.
+
+## Histórico: v1.0.3
+
+### v1.0.3 — inicio directo en tabletas compartidas
 
 [Descargar **RestaurantPro-Movil-v1.0.3-Pruebas**](https://github.com/natopacheco28-oss/Restaurante-Pro-Apk/actions/runs/46988609338/artifacts/15664655233); extraer `RestaurantPro-Movil-v1.0.3-Pruebas.apk`. Revisión `f07ebef`, código `10003`.
 
@@ -70,7 +83,7 @@ El esquema generado por KSP/Room contiene **22 tablas** y se conserva en `androi
 
 ## Descargar la compilación de prueba
 
-En [el run v1.0.3](https://github.com/natopacheco28-oss/Restaurante-Pro-Apk/actions/runs/46988609338), sección **Artifacts**, descarga `RestaurantPro-Movil-v1.0.3-Pruebas` y extrae `RestaurantPro-Movil-v1.0.3-Pruebas.apk`. GitHub puede pedir iniciar sesión. Es evaluación con firma distinta de las anteriores: no se puede instalar directamente encima de la v1.0.2 distribuida. Consulta la guía y no desinstales una app con datos/pendientes para forzarla.
+En [el run v1.0.4](https://github.com/natopacheco28-oss/Restaurante-Pro-Apk/actions/runs/47002595956), sección **Artifacts**, descarga `RestaurantPro-Movil-v1.0.4-Oficial` y extrae `RestaurantPro-Movil-v1.0.4-Oficial.apk`. GitHub puede pedir iniciar sesión. Es release con firma permanente verificada, distinta de las evaluaciones históricas. Consulta la guía y no desinstales una app con datos/pendientes para forzarla.
 
 Los enlaces siguientes documentan compilaciones históricas; no son el instalador recomendado actual.
 
